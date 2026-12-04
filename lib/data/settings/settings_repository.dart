@@ -44,6 +44,8 @@ class AppSettings {
   final String selectedFullAdhanSound;
   final double adhanVolume; // 0.0 .. 1.0
   final bool gradualVolume;
+  final List<String> preAdhanPrayers;
+  final String preAdhanTone;
   final int preAdhanReminderMinutes; // 0 = off
   final bool iqamaReminder;
   final bool morningAzkarReminder;
@@ -118,6 +120,8 @@ class AppSettings {
     this.selectedFullAdhanSound = 'adhan_full_1',
     this.adhanVolume = 1.0,
     this.gradualVolume = false,
+    this.preAdhanPrayers = const ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
+    this.preAdhanTone = 'quiet',
     this.preAdhanReminderMinutes = 0,
     this.iqamaReminder = false,
     this.morningAzkarReminder = true,
@@ -178,6 +182,8 @@ class AppSettings {
     String? selectedFullAdhanSound,
     double? adhanVolume,
     bool? gradualVolume,
+    List<String>? preAdhanPrayers,
+    String? preAdhanTone,
     int? preAdhanReminderMinutes,
     bool? iqamaReminder,
     bool? morningAzkarReminder,
@@ -237,6 +243,8 @@ class AppSettings {
       selectedFullAdhanSound: selectedFullAdhanSound ?? this.selectedFullAdhanSound,
       adhanVolume: adhanVolume ?? this.adhanVolume,
       gradualVolume: gradualVolume ?? this.gradualVolume,
+      preAdhanPrayers: preAdhanPrayers ?? this.preAdhanPrayers,
+      preAdhanTone: preAdhanTone ?? this.preAdhanTone,
       preAdhanReminderMinutes: preAdhanReminderMinutes ?? this.preAdhanReminderMinutes,
       iqamaReminder: iqamaReminder ?? this.iqamaReminder,
       morningAzkarReminder: morningAzkarReminder ?? this.morningAzkarReminder,
@@ -303,6 +311,8 @@ class AppSettings {
         'selectedFullAdhanSound': selectedFullAdhanSound,
         'adhanVolume': adhanVolume,
         'gradualVolume': gradualVolume,
+        'preAdhanPrayers': preAdhanPrayers,
+        'preAdhanTone': preAdhanTone,
         'preAdhanReminderMinutes': preAdhanReminderMinutes,
         'iqamaReminder': iqamaReminder,
         'morningAzkarReminder': morningAzkarReminder,
@@ -389,6 +399,10 @@ class AppSettings {
           ? j['selectedFullAdhanSound'] as String : 'adhan_full_1',
       adhanVolume: (j['adhanVolume'] as num?)?.toDouble() ?? 1.0,
       gradualVolume: (j['gradualVolume'] as bool?) ?? false,
+      preAdhanPrayers: (j['preAdhanPrayers'] as List?)?.whereType<String>().toList()
+          ?? const ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'],
+      preAdhanTone: const ['quiet', 'system', 'silent'].contains(j['preAdhanTone'])
+          ? j['preAdhanTone'] as String : 'quiet',
       preAdhanReminderMinutes: (j['preAdhanReminderMinutes'] as int?) ?? 0,
       iqamaReminder: (j['iqamaReminder'] as bool?) ?? false,
       morningAzkarReminder: (j['morningAzkarReminder'] as bool?) ?? true,

@@ -47,6 +47,7 @@ object AlarmScheduler {
      * ]
      * Up to 7 days of prayer times may be provided.
      */
+    @Synchronized
     fun schedulePrayerAlarms(context: Context, prayerTimesJson: String): Boolean {
         return try {
             // Persist for boot rescheduling
@@ -77,9 +78,13 @@ object AlarmScheduler {
                 val name = prayer.getString("name")
 
                 // Skip past alarms (allow 1 minute tolerance)
-                if (timestamp < System.currentTimeMillis() - 60_000L) continue
+                val tolerance = if (notifType == "reminder" || notifType == "azkar") 0L else 60_000L
+                if (timestamp <= System.currentTimeMillis() - tolerance) continue
 
-                val alarmId = generateAlarmId(timestamp, name)
+                val alarmId = if (notifType == "reminder") {
+                    1_000_000_000 + ((timestamp / 60_000L % 50_000_000L) * 16 +
+                        prayer.getInt("slot")).toInt()
+                } else generateAlarmId(timestamp, name)
                 scheduleExactAlarm(context, alarmManager, alarmId, timestamp, prayer.toString())
                 scheduledIds.add(alarmId.toString())
                 scheduled++
@@ -127,6 +132,7 @@ object AlarmScheduler {
      * Re-schedule alarms from stored SharedPreferences data.
      * Called after BOOT_COMPLETED or time zone change.
      */
+    @Synchronized
     fun rescheduleFromStorage(context: Context): Boolean {
         val json = getPrefs(context).getString(PREFS_KEY_PRAYER_TIMES, null)
         return if (json != null) {
@@ -267,6 +273,15 @@ object AlarmScheduler {
             else -> PRAYER_NAMES.indexOf(name).let { if (it < 0) 5 else it }
         }
         return ((minutes * 10 + nameOffset) % MAX_ALARM_ID).toInt()
+    }
+
+    fun isCurrentReminder(context: Context, prayer: JSONObject): Boolean {
+        val delay = System.currentTimeMillis() - prayer.optLong("timestamp")
+        if (delay !in 0L..300_000L) return false
+        val entries = JSONArray(getPrefs(context).getString(PREFS_KEY_PRAYER_TIMES, "[]") ?: "[]")
+        return (0 until entries.length()).any {
+            entries.optJSONObject(it)?.toString() == prayer.toString()
+        }
     }
 
     private fun getPrefs(context: Context): SharedPreferences =

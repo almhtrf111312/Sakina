@@ -371,6 +371,39 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               ),
               settingsDivider(isDark),
 
+              if (settings.preAdhanReminderMinutes > 0) ...[
+                for (final (key, label) in const [
+                  ('Fajr', 'الفجر'), ('Dhuhr', 'الظهر'), ('Asr', 'العصر'),
+                  ('Maghrib', 'المغرب'), ('Isha', 'العشاء'),
+                ])
+                  CheckboxListTile(
+                    dense: true,
+                    title: Text(label),
+                    value: settings.preAdhanPrayers.contains(key),
+                    onChanged: (enabled) => notifier.update((s) => s.copyWith(
+                      preAdhanPrayers: [
+                        ...s.preAdhanPrayers.where((name) => name != key),
+                        if (enabled == true) key,
+                      ],
+                    )),
+                  ),
+                ListTile(
+                  title: const Text('نغمة ما قبل الأذان'),
+                  trailing: DropdownButton<String>(
+                    value: settings.preAdhanTone,
+                    items: const [
+                      DropdownMenuItem(value: 'quiet', child: Text('نقرة هادئة')),
+                      DropdownMenuItem(value: 'system', child: Text('نغمة الهاتف')),
+                      DropdownMenuItem(value: 'silent', child: Text('بلا صوت')),
+                    ],
+                    onChanged: (tone) {
+                      if (tone != null) notifier.update((s) => s.copyWith(preAdhanTone: tone));
+                    },
+                  ),
+                ),
+                settingsDivider(isDark),
+              ],
+
               // Iqama reminder
               SwitchListTile(
                 title: const Text('تذكير موعد الإقامة',

@@ -84,15 +84,14 @@ object PrayerSilenceScheduler {
             ruleId = notifications.automaticZenRules.entries
                 .firstOrNull { it.value.conditionId == conditionId }?.key
         }
+        if ((!active || !exactAllowed) && ruleId != null) {
+            // Remove this app's rule so manual Android overrides cannot keep it
+            // active outside a prayer window. Other DND modes belong to Android.
+            notifications.removeAutomaticZenRule(ruleId)
+            prefs.edit().remove(RULE).apply()
+            ruleId = null
+        }
         if (first == null || !exactAllowed) {
-            if (ruleId != null) {
-                if (prefs.getString(WINDOWS, "[]") == "[]") {
-                    notifications.removeAutomaticZenRule(ruleId)
-                    prefs.edit().remove(RULE).apply()
-                } else {
-                    setCondition(notifications, ruleId, conditionId, false)
-                }
-            }
             alarms.cancel(transition)
             alarms.cancel(backup)
             return
@@ -103,7 +102,6 @@ object PrayerSilenceScheduler {
         if (active) {
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, first.end, backup)
         } else {
-            if (ruleId != null) setCondition(notifications, ruleId, conditionId, false)
             alarms.cancel(backup)
         }
         // Consecutive transitions can be minutes apart, even in deep idle.
@@ -123,7 +121,7 @@ object PrayerSilenceScheduler {
             )
             if (ruleId != null) prefs.edit().putString(RULE, ruleId).commit()
         }
-        if (active && ruleId != null) setCondition(notifications, ruleId, conditionId, true)
+        if (active && ruleId != null) setCondition(notifications, ruleId, conditionId)
     }
 
     private fun mergeWindows(json: JSONArray, now: Long): List<Window> {
@@ -148,11 +146,11 @@ object PrayerSilenceScheduler {
 
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun setCondition(
-        notifications: NotificationManager, ruleId: String, uri: Uri, active: Boolean
+        notifications: NotificationManager, ruleId: String, uri: Uri
     ) {
         notifications.setAutomaticZenRuleState(
             ruleId,
-            Condition(uri, "الصامت أثناء الصلاة", if (active) Condition.STATE_TRUE else Condition.STATE_FALSE)
+            Condition(uri, "الصامت أثناء الصلاة", Condition.STATE_TRUE)
         )
     }
 

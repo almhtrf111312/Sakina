@@ -20,7 +20,11 @@ class TimeChangeReceiver : BroadcastReceiver() {
         val action = intent.action ?: return
         Log.i(TAG, "Time change event received: $action")
 
-        PrayerSilenceScheduler.refresh(context)
+        if (action == Intent.ACTION_TIME_CHANGED || action == Intent.ACTION_TIMEZONE_CHANGED) {
+            PrayerSilenceScheduler.replace(context, "[]")
+        } else {
+            PrayerSilenceScheduler.refresh(context)
+        }
         // Reschedule alarms
         AlarmScheduler.rescheduleFromStorage(context)
 

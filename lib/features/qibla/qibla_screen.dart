@@ -22,7 +22,9 @@ class QiblaScreen extends ConsumerStatefulWidget {
 }
 
 class _QiblaScreenState extends ConsumerState<QiblaScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
+  bool _active = false;
+  bool _visible = false;
   StreamSubscription<CompassEvent>? _compassSubscription;
   StreamSubscription<dynamic>? _tiltSubscription;
   static const _tiltChannel = EventChannel('com.sakina.app/device_tilt');
@@ -54,22 +56,55 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
       duration: const Duration(seconds: 3),
     );
     _headingController = AnimationController.unbounded(vsync: this);
+    WidgetsBinding.instance.addObserver(this);
+    _initLocationAndCompass();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _visible = ModalRoute.isCurrentOf(context) ?? true;
+    didChangeAppLifecycleState(
+      WidgetsBinding.instance.lifecycleState ?? AppLifecycleState.resumed,
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final active = _visible && state == AppLifecycleState.resumed;
+    if (active == _active) return;
+    _active = active;
+    if (!active) {
+      _stopSensors();
+      return;
+    }
+    _startCompassStream();
     _tiltSubscription = _tiltChannel.receiveBroadcastStream().listen((event) {
-      if (!mounted || event is! Map) return;
+      if (!mounted || !_active || event is! Map) return;
       final tilt = (event['tilt'] as num?)?.toDouble();
       _uprightHeading = (event['uprightHeading'] as num?)?.toDouble();
       if (tilt == null) return;
       final upright = _upright ? tilt < 35 : tilt < 25;
       if (upright != _upright) setState(() => _upright = upright);
     }, onError: (_) {});
+  }
 
-    _initLocationAndCompass();
+  void _stopSensors() {
+    _compassSubscription?.cancel();
+    _tiltSubscription?.cancel();
+    _compassSubscription = null;
+    _tiltSubscription = null;
+    _headingController.stop();
+    _calibController.stop();
+    _uprightHeading = null;
+    _wasAligned = false;
   }
 
   @override
   void dispose() {
-    _compassSubscription?.cancel();
-    _tiltSubscription?.cancel();
+    _active = false;
+    WidgetsBinding.instance.removeObserver(this);
+    _stopSensors();
     _calibController.dispose();
     _headingController.dispose();
     super.dispose();
@@ -142,7 +177,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
   int _lastUiMs = 0;
 
   void _startCompassStream() {
-    if (_compassSubscription != null) return;
+    if (!_active || _compassSubscription != null) return;
     final stream = FlutterCompass.events;
     if (stream == null) {
       setState(() => _hasSensor = false);
@@ -150,7 +185,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
     }
 
     _compassSubscription = stream.listen((event) {
-      if (!mounted) return;
+      if (!mounted || !_active) return;
 
       // The sensor can fire far faster than the screen can use; rebuilding
       // the whole page on every event stalled the UI thread. ~20 updates/s.

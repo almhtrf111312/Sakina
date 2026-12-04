@@ -73,8 +73,10 @@ class AdhanReceiver : BroadcastReceiver() {
         val isFajr      = prayerName.equals("Fajr", ignoreCase = true)
         val notificationId = alarmId + NOTIFICATION_ID_BASE
 
-        if (notifType == "azkar") {
-            postAzkarReminder(context, prayerName, notificationId)
+        if (notifType == "reminder" || notifType == "azkar") {
+            if (!AlarmScheduler.isCurrentReminder(context, prayer)) return
+            if (notifType == "azkar") postAzkarReminder(context, prayerName, notificationId)
+            else postScheduledReminder(context, prayer, notificationId)
             return
         }
 
@@ -92,6 +94,43 @@ class AdhanReceiver : BroadcastReceiver() {
         } else {
             context.startService(serviceIntent)
         }
+    }
+
+    private fun postScheduledReminder(context: Context, prayer: JSONObject, id: Int) {
+        if (!androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        val tone = prayer.optString("tone")
+        val sound = when (tone) {
+            "silent" -> null
+            "quiet" -> android.net.Uri.parse(
+                "android.resource://${context.packageName}/raw/tap_click"
+            )
+            else -> android.provider.Settings.System.DEFAULT_NOTIFICATION_URI
+        }
+        val toneLabel = when (tone) {
+            "quiet" -> "هادئة"
+            "silent" -> "صامتة"
+            else -> "نغمة الهاتف"
+        }
+        val channel = "sakina_reminder_v2_$tone"
+        val nm = context.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(channel) == null) {
+            val attributes = android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION).build()
+            nm.createNotificationChannel(
+                NotificationChannel(channel, "تذكيرات الصلاة ($toneLabel)", NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    setSound(sound, attributes)
+                    enableVibration(false)
+                }
+            )
+        }
+        nm.notify(id, NotificationCompat.Builder(context, channel)
+            .setSmallIcon(R.drawable.ic_mosque)
+            .setContentTitle(prayer.optString("title"))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(prayer.optString("title")))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setSound(sound)
+            .setAutoCancel(true)
+            .build())
     }
 
     // ── Morning / evening azkar reminder (silent-ish, no adhan service) ─────
