@@ -1,0 +1,4 @@
+# Bundled books
+
+- `assets/books/mushaf.pdf.00` through `.05` reconstruct byte for byte the original user-supplied `quran10222.pdf`. Its credit page names Salah ibn Ali Al-Arabi as the preparer and identifies the edition as the Madinah Mushaf in the Hafs transmission. The app displays the original index and reading pages 1–604. Page 2 combines al-Fatiha and the start of al-Baqara. The original file retains its supplementary pages.
+- `assets/books/hisn-al-muslim.pdf` is the unmodified Arabic edition of *Hisn al-Muslim* by Sa'id ibn Ali ibn Wahf al-Qahtani. [Edition and attribution](https://l.islamhouse.com/ar/books/2522/). [Original PDF](https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Hisn_Almuslim.pdf). [IslamHouse redistribution conditions](https://d1.islamhouse.com/html/faq.htm) require retaining the content and citing the source.

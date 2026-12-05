@@ -9,7 +9,7 @@ import 'package:sakina/features/mushaf/mushaf_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('reader reuses fully decoded data across tab visits', () async {
+  test('PDF reader reuses its surah and verse index across tab visits', () async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final first = await container.read(mushafDataProvider.future);
@@ -17,8 +17,26 @@ void main() {
     expect(second, same(first));
     final pages = first['pages'] as List<dynamic>;
     expect(pages.length, 604);
-    expect((pages.first as List).first[2], contains('بِسْمِ'));
+    expect((pages.first as List).first, [1, 1]);
     expect([for (final page in pages) ...(page as List)].length, 6236);
+  });
+
+  test('both original PDF books are bundled', () async {
+    for (final name in ['mushaf.pdf.00', 'hisn-al-muslim.pdf']) {
+      final bytes = await rootBundle.load('assets/books/$name');
+      expect(ascii.decode(bytes.buffer.asUint8List(bytes.offsetInBytes, 5)),
+          '%PDF-');
+    }
+  });
+
+  test('all original Mushaf PDF segments are bundled in order', () async {
+    var size = 0;
+    for (var index = 0; index <= 5; index++) {
+      final suffix = index.toString().padLeft(2, '0');
+      final part = await rootBundle.load('assets/books/mushaf.pdf.$suffix');
+      size += part.lengthInBytes;
+    }
+    expect(size, 15183583);
   });
 
   test('offline mushaf contains every ayah exactly once in 604 pages', () async {

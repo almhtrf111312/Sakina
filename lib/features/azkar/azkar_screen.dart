@@ -1,3 +1,4 @@
+import 'hisn_screen.dart';
 import '../home/widgets/daily_dhikr_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,6 +37,17 @@ class AzkarScreen extends ConsumerWidget {
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
+          SliverToBoxAdapter(
+            child: ListTile(
+              leading: const Icon(Icons.menu_book_outlined),
+              title: const Text('حصن المسلم'),
+              subtitle: const Text('قراءة الكتاب كاملاً دون إنترنت'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const HisnScreen(),
+              )),
+            ),
+          ),
           // Header banner with daily motivation & spiritual quote
           SliverToBoxAdapter(
             child: Padding(

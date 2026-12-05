@@ -41,8 +41,17 @@ class MainActivity : FlutterActivity() {
         requestNotificationPermissionIfNeeded()
     }
 
+    private var bookPdfBridge: BookPdfBridge? = null
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        bookPdfBridge?.close()
+        bookPdfBridge = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        bookPdfBridge = BookPdfBridge(this, flutterEngine.dartExecutor.binaryMessenger)
 
         EventChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.sakina.app/azkar_reminders").setStreamHandler(object : EventChannel.StreamHandler {

@@ -1,46 +1,16 @@
 import 'dart:convert';
 import '../../core/widgets/developer_contact.dart';
-import 'dart:io' show gzip;
+import '../../core/widgets/bundled_pdf_page.dart';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/settings/settings_repository.dart';
 
-Map<String, dynamic> _parseMushaf(List<String> sources) {
-  final index = jsonDecode(sources[0]) as Map<String, dynamic>;
-  final text = utf8.decode(gzip.decode(base64Decode(sources[1])));
-  final verses = <String, String>{};
-  for (final line in const LineSplitter().convert(text)) {
-    if (line.isEmpty || line.startsWith('#')) continue;
-    final first = line.indexOf('|');
-    final second = line.indexOf('|', first + 1);
-    if (first < 0 || second < 0) continue;
-    verses['${line.substring(0, first)}:${line.substring(first + 1, second)}'] =
-        line.substring(second + 1);
-  }
-  final pages = index['pages'] as List<dynamic>;
-  for (final page in pages) {
-    for (final entry in page as List<dynamic>) {
-      final ayah = entry as List<dynamic>;
-      ayah.add(verses['${ayah[0]}:${ayah[1]}']!);
-    }
-  }
-  return index;
-}
-
-// Keep only the parsed data between tab visits; pages and controllers still
-// dispose normally. Decompression and parsing both run off the UI isolate.
 final mushafDataProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final index = await rootBundle.loadString('assets/data/mushaf_pages.json');
-  final parts = await Future.wait([
-    for (var i = 0; i < 16; i++)
-      rootBundle.loadString(
-          'assets/data/mushaf/part_${i.toString().padLeft(2, '0')}.txt'),
-  ]);
-  return compute(_parseMushaf, [index, parts.join()]);
+  return jsonDecode(index) as Map<String, dynamic>;
 });
 
 class MushafScreen extends ConsumerStatefulWidget {
@@ -57,20 +27,18 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   int _page = 1;
   int? _indexedSurah;
   List<int> _bookmarks = [];
-  double _fontSize = 23;
 
   @override
   void initState() {
     super.initState();
     final prefs = ref.read(sharedPreferencesProvider);
-    _page = (prefs.getInt('mushaf_last_page') ?? 1).clamp(1, 604);
+    _page = (prefs.getInt('mushaf_last_page') ?? 2).clamp(2, 604);
     final stored = prefs.getStringList('mushaf_bookmarks');
     final legacy = prefs.getInt('mushaf_bookmark');
     _bookmarks = stored == null
         ? [if (legacy != null) legacy.clamp(1, 604)]
         : stored.map(int.tryParse).whereType<int>()
             .where((page) => page >= 1 && page <= 604).toSet().toList();
-    _fontSize = (prefs.getDouble('mushaf_font_size') ?? 23).clamp(17, 34);
     _controller = PageController(initialPage: _page - 1, keepPage: false);
     _data = ref.read(mushafDataProvider.future);
   }
@@ -166,7 +134,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       ),
     );
     if (mounted && destination != null) {
-      _goTo(destination.$1);
+      _goTo(destination.$1.clamp(2, 604));
       _indexedSurah = destination.$2;
     }
   }
@@ -174,7 +142,11 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   Future<void> _reportPage(List<dynamic> pages, List<dynamic> surahs) async {
     final visibleIndex = _controller.hasClients ? _controller.page?.round() : null;
     final page = ((visibleIndex ?? _page - 1) + 1).clamp(1, pages.length);
-    final verses = pages[page - 1] as List<dynamic>;
+    if (page == 1) return;
+    final verses = [
+      if (page == 2) ...(pages[0] as List<dynamic>),
+      ...(pages[page - 1] as List<dynamic>),
+    ];
     final chapters = verses.map((verse) => (verse as List<dynamic>)[0] as int).toSet();
     final names = chapters.map((chapter) => _surahName(surahs, chapter)).toList();
     if (names.isEmpty) return;
@@ -237,11 +209,6 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     if (mounted && value != null) _goTo(value);
   }
 
-  void _resizeText(double delta) {
-    setState(() => _fontSize = (_fontSize + delta).clamp(17, 34));
-    ref.read(sharedPreferencesProvider).setDouble('mushaf_font_size', _fontSize);
-  }
-
   Future<void> _showBookmarks() async {
     final current = _page;
     await showModalBottomSheet<void>(
@@ -300,98 +267,6 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     ));
   }
 
-  Widget _pageView(int number, List<dynamic> verses, List<dynamic> surahs) {
-    final scheme = Theme.of(context).colorScheme;
-    final accent = scheme.primary;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final paper = isDark ? scheme.surface : const Color(0xFFFFF9EC);
-    final ink = isDark ? scheme.onSurface : const Color(0xFF201A13);
-    final first = verses.first as List<dynamic>;
-    final heading = _surahName(surahs, first[0] as int);
-    // A page may contain more than one new surah. Render each heading at
-    // the verse boundary rather than moving all headings to the page top.
-    final sections = <Widget>[];
-    int? sectionChapter;
-    var sectionSpans = <TextSpan>[];
-    void flush() {
-      if (sectionSpans.isEmpty) return;
-      sections.add(RichText(
-        textDirection: TextDirection.rtl,
-        textAlign: TextAlign.justify,
-        text: TextSpan(style: TextStyle(fontFamily: 'Amiri', fontSize: _fontSize,
-            color: ink, height: 1.85), children: sectionSpans),
-      ));
-      sectionSpans = [];
-    }
-    for (final entry in verses) {
-      final ayah = entry as List<dynamic>;
-      final chapter = ayah[0] as int;
-      final verseNumber = ayah[1] as int;
-      if (chapter != sectionChapter) {
-        flush();
-        if (sectionChapter != null || verseNumber == 1) {
-          sections.add(Container(
-            width: double.infinity,
-            margin: const EdgeInsets.symmetric(vertical: 12),
-            padding: const EdgeInsets.symmetric(vertical: 7),
-            decoration: BoxDecoration(
-              color: accent.withOpacity(.11),
-              border: Border.symmetric(horizontal: BorderSide(
-                  color: accent.withOpacity(.5))),
-            ),
-            child: Text('سورة ${_surahName(surahs, chapter)}',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontFamily: 'Amiri', fontSize: 22,
-                  color: ink, fontWeight: FontWeight.bold)),
-          ));
-          if (chapter != 1 && chapter != 9 && verseNumber == 1) {
-            final words = (ayah[2] as String).split(' ');
-            sections.add(Text(words.take(4).join(' '),
-              textAlign: TextAlign.center,
-              style: TextStyle(fontFamily: 'Amiri', fontSize: _fontSize,
-                  height: 1.8, color: ink)));
-          }
-        }
-        sectionChapter = chapter;
-      }
-      final text = ayah[2] as String;
-      final displayed = chapter != 1 && chapter != 9 && verseNumber == 1
-          ? text.split(' ').skip(4).join(' ') : text;
-      sectionSpans.add(TextSpan(text: '$displayed '));
-      sectionSpans.add(TextSpan(text: '﴿${_digits(verseNumber)}﴾  ',
-          style: TextStyle(color: accent, fontWeight: FontWeight.bold)));
-    }
-    flush();
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: paper,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: accent.withOpacity(.55), width: 2),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(5),
-          child: DecoratedBox(
-            decoration: BoxDecoration(border: Border.all(
-                color: accent.withOpacity(.35))),
-            child: SingleChildScrollView(
-              key: PageStorageKey('mushaf-$number'),
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-              child: Column(children: [
-                Text(heading, style: TextStyle(color: accent, fontSize: 14,
-                    fontWeight: FontWeight.bold)),
-                const SizedBox(height: 6),
-                ...sections,
-              ]),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Map<String, dynamic>>(
@@ -415,17 +290,13 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                   tooltip: 'الإبلاغ عن ملاحظة في المصحف',
                   color: Colors.amber.shade800,
                   icon: const Icon(Icons.error_outline),
-                  onPressed: pages == null || surahs == null ? null
+                  onPressed: pages == null || surahs == null || _page == 1 ? null
                       : () => _reportPage(pages, surahs),
                 ),
                 IconButton(tooltip: 'الفهرس', icon: const Icon(Icons.list_alt_rounded),
                   onPressed: surahs == null ? null : () => _showIndex(surahs)),
                 IconButton(tooltip: 'علامات القراءة', icon: const Icon(Icons.bookmark_add_outlined),
                   onPressed: pages == null ? null : _showBookmarks),
-                IconButton(tooltip: 'تكبير الخط', icon: const Icon(Icons.text_increase),
-                  onPressed: pages == null || _fontSize >= 34 ? null : () => _resizeText(1)),
-                IconButton(tooltip: 'تصغير الخط', icon: const Icon(Icons.text_decrease),
-                  onPressed: pages == null || _fontSize <= 17 ? null : () => _resizeText(-1)),
               ],
             ),
           ),
@@ -433,9 +304,23 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
             children: [
               if (_showReviewNotice)
                 MushafReviewNotice(
-                  onContact: pages == null || surahs == null
+                  onContact: pages == null || surahs == null || _page == 1
                       ? null : () => _reportPage(pages, surahs),
                   onClose: () => setState(() => _showReviewNotice = false),
+                ),
+              if (pages != null && surahs != null && _page > 1)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  child: Text(
+                    [
+                      if (_page == 2) ...(pages[0] as List<dynamic>),
+                      if (_page > 1) ...(pages[_page - 1] as List<dynamic>),
+                    ].map((verse) => (verse as List<dynamic>)[0] as int)
+                        .toSet()
+                        .map((chapter) => _surahName(surahs, chapter))
+                        .join(' • '),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               Expanded(child: pages == null || surahs == null
               ? Center(child: snapshot.hasError
@@ -446,7 +331,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                   itemCount: 604,
                   onPageChanged: (index) => _rememberPage(index + 1),
                   itemBuilder: (_, index) =>
-                      _pageView(index + 1, pages[index] as List<dynamic>, surahs),
+                      BundledPdfPage(book: 'mushaf', page: index + 1),
                 ),
               ),
             ],

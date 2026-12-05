@@ -1,7 +1,7 @@
 name: sakina
 description: Al Muadhan - المؤذان | Prayer Times, Quran, Azkar & Qibla
 publish_to: 'none'
-version: 1.2.31+34
+version: 1.2.32+35
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -39,6 +39,7 @@ flutter:
 
   assets:
     - assets/audio/
+    - assets/books/
     - assets/data/
     - assets/data/mushaf/
     - assets/fonts/
