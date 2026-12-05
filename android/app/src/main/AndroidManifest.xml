@@ -271,9 +271,9 @@
                 android:resource="@xml/widget_list_info" />
         </receiver>
 
-        <!-- Legacy widget components remain registered for existing placements. -->
+        <!-- These providers also preserve existing placements across upgrades. -->
         <receiver
-            android:name=".widget.WidgetStrip"
+            android:name=".widget.WidgetStrip" android:label="@string/widget_strip_picker_title"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -284,7 +284,7 @@
         </receiver>
 
         <receiver
-            android:name=".widget.WidgetLarge"
+            android:name=".widget.WidgetLarge" android:label="@string/widget_large_picker_title"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

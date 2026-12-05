@@ -61,12 +61,14 @@ class SakinaTick : BroadcastReceiver() {
 
             for (w in widgets) {
                 if (w.hasInstances(app)) {
-                    w.updateAll(app)
+                    try {
+                        w.updateAll(app)
+                    } catch (error: RuntimeException) {
+                        android.util.Log.w("SakinaTick", "Widget update failed for ${w.javaClass.simpleName}", error)
+                    }
                     needTick = true
                 }
             }
-
-            armPrayerBoundary(app, data?.next?.ts?.takeIf { needTick })
 
             if (data?.notificationEnabled == true && data.next != null) {
                 postNotification(app, data)
@@ -80,6 +82,7 @@ class SakinaTick : BroadcastReceiver() {
                 }
             }
 
+            armPrayerBoundary(app, data?.next?.ts?.takeIf { needTick })
             if (needTick) arm(app) else disarm(app)
         }
 

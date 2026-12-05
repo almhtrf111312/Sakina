@@ -127,7 +127,7 @@ final prayerAlarmSyncProvider = FutureProvider<void>((ref) async {
     final isha = previous.times['Isha'];
     if (isha != null) items.add({'n': 'Isha', 'ts': isha.millisecondsSinceEpoch});
     final cutoff = DateTime.now().toUtc().subtract(const Duration(hours: 30));
-    for (final day in schedule.take(4)) {
+    for (final day in schedule) {
       for (final k in five) {
         final t = day.times[k];
         if (t == null || t.isBefore(cutoff)) continue;

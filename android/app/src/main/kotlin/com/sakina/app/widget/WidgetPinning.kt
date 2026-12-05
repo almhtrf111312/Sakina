@@ -14,6 +14,8 @@ internal object WidgetPinning {
         "clock" to Item("الساعة والمواقيت", WidgetClock::class.java, R.drawable.preview_clock),
         "progress" to Item("بطاقة التقدّم", WidgetProgress::class.java, R.drawable.preview_progress),
         "list" to Item("جدول الصلوات", WidgetList::class.java, R.drawable.preview_list),
+        "strip" to Item("شريط مواقيت الصلوات", WidgetStrip::class.java, R.drawable.preview_strip),
+        "large" to Item("بطاقة المواقيت الكبيرة", WidgetLarge::class.java, R.drawable.preview_list),
         "circle" to Item("الساعة الدائرية", WidgetCircle::class.java, R.drawable.preview_circle),
         "banner" to Item("الشريط الأفقي", WidgetBanner::class.java, R.drawable.preview_banner)
     )

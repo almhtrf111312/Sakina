@@ -8,11 +8,11 @@
     <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:format12Hour="EEEE d MMMM" android:format24Hour="EEEE d MMMM"
         android:textColor="#9DB0AA" android:textSize="12sp" />
-    <View android:layout_width="40dp" android:layout_height="1dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:background="#2A3A36" />
+    <TextView android:layout_width="40dp" android:layout_height="1dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:background="#2A3A36" />
     <TextView android:id="@+id/w_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#5FB59B" android:textSize="16sp" android:textStyle="bold" />
-    <TextView android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    <TextView android:id="@+id/w_time" android:textDirection="ltr" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#E8EFEC" android:textSize="14sp" />
-    <TextView android:id="@+id/w_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    <TextView android:id="@+id/w_count" android:textDirection="ltr" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#C9A86A" android:textSize="12sp" />
 </LinearLayout>

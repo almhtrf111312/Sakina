@@ -41,7 +41,7 @@ class WidgetData(
 
     /** The five prayers of the day that contains the next prayer. */
     fun todayFive(): List<WPrayer> {
-        val n = next ?: return items.takeLast(5)
+        val n = next ?: return emptyList()
         val cal = java.util.Calendar.getInstance().apply { timeInMillis = n.ts }
         val y = cal.get(java.util.Calendar.YEAR)
         val d = cal.get(java.util.Calendar.DAY_OF_YEAR)

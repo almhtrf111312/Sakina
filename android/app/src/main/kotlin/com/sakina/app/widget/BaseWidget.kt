@@ -20,7 +20,6 @@ abstract class BaseWidget : AppWidgetProvider() {
     abstract fun bind(context: Context, v: RemoteViews, d: WidgetData?)
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        for (id in ids) manager.updateAppWidget(id, build(context, id))
         SakinaTick.refresh(context)
     }
 
@@ -29,6 +28,10 @@ abstract class BaseWidget : AppWidgetProvider() {
     }
 
     override fun onEnabled(context: Context) {
+        SakinaTick.refresh(context)
+    }
+
+    override fun onDisabled(context: Context) {
         SakinaTick.refresh(context)
     }
 
@@ -88,7 +91,7 @@ class WidgetSmall : BaseWidget() {
         val n = d?.next
         if (n == null) {
             remaining(v, null)
-            v.setTextViewText(R.id.w_name, "افتح المؤذان لتحديث المواقيت")
+            v.setTextViewText(R.id.w_name, "حدّث المواقيت")
             v.setTextViewText(R.id.w_time, "")
             return
         }
@@ -142,7 +145,7 @@ class WidgetList : BaseWidget() {
         val colors = WidgetAppearance.load(context)
         v.setTextColor(R.id.w_next, colors.accent)
         v.setTextViewText(R.id.w_next, next?.let { "القادمة: ${it.nameAr}" }
-            ?: "افتح المؤذان لتحديث المواقيت")
+            ?: "حدّث المواقيت")
         remaining(v, next?.ts)
         for (i in 0 until 5) {
             val p = list.getOrNull(i)
@@ -184,7 +187,7 @@ class WidgetLarge : BaseWidget() {
         val next = d?.next
         val colors = WidgetAppearance.load(context)
         v.setTextViewText(R.id.w_city, d?.city?.ifEmpty { "المؤذان" } ?: "المؤذان")
-        v.setTextViewText(R.id.w_name, next?.nameAr ?: "افتح المؤذان لتحديث المواقيت")
+        v.setTextViewText(R.id.w_name, next?.nameAr ?: "حدّث المواقيت")
         v.setTextViewText(R.id.w_time, next?.let { hm(context, it.ts) } ?: "")
         v.setProgressBar(R.id.w_progress, 100, d?.progress ?: 0, false)
         remaining(v, next?.ts)
@@ -210,7 +213,8 @@ class WidgetCircle : BaseWidget() {
         val options = id?.let { AppWidgetManager.getInstance(context).getAppWidgetOptions(it) }
         val widthDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 140) ?: 140
         val heightDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 140) ?: 140
-        val diameter = (minOf(widthDp, heightDp).coerceIn(120, 380) * context.resources.displayMetrics.density).toInt()
+        val diameter = (minOf(widthDp, heightDp).coerceIn(120, 380) *
+            context.resources.displayMetrics.density).toInt().coerceIn(1, 480)
         v.setInt(R.id.w_ring, "setBackgroundResource", 0)
         v.setImageViewBitmap(R.id.w_ring, WidgetArtwork.ring(diameter, d?.progress ?: 0, colors))
         val scale = (minOf(widthDp, heightDp) / 140f).coerceIn(1f, 2.1f)
@@ -245,11 +249,12 @@ class WidgetBanner : BaseWidget() {
         val widthDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 290) ?: 290
         val heightDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 64) ?: 64
         v.setInt(R.id.w_background, "setBackgroundResource", 0)
-        v.setImageViewBitmap(R.id.w_background, WidgetArtwork.background(
-            (widthDp * context.resources.displayMetrics.density).toInt(),
-            (heightDp * context.resources.displayMetrics.density).toInt(), colors))
+        val density = context.resources.displayMetrics.density
+        val widthPx = (widthDp * density).toInt().coerceIn(1, 720)
+        val heightPx = (heightDp * density).toInt().coerceIn(1, 240)
+        v.setImageViewBitmap(R.id.w_background, WidgetArtwork.background(widthPx, heightPx, colors))
         v.setImageViewBitmap(R.id.w_bar, WidgetArtwork.bar(
-            (widthDp * context.resources.displayMetrics.density).toInt(), d?.progress ?: 0, colors))
+            widthPx, d?.progress ?: 0, colors))
         v.setTextColor(R.id.w_clock, colors.foreground)
         v.setTextColor(R.id.w_next, colors.accent)
         v.setTextColor(R.id.w_time, colors.foreground)

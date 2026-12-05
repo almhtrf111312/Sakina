@@ -33,4 +33,6 @@
     <string name="widget_circle_picker_description">ساعة دائرية مع وقت الصلاة القادمة والمتبقي</string>
     <string name="widget_banner_picker_title">المؤذان · شريط الصلاة القادمة</string>
     <string name="widget_banner_picker_description">شريط أفقي للساعة وموعد الصلاة القادمة والمتبقي</string>
+    <string name="widget_strip_picker_title">شريط مواقيت الصلوات</string>
+    <string name="widget_large_picker_title">بطاقة المواقيت الكبيرة</string>
 </resources>
