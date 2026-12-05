@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../core/widgets/developer_contact.dart';
 import 'dart:io' show gzip;
 
 import 'package:flutter/foundation.dart';
@@ -50,6 +51,7 @@ class MushafScreen extends ConsumerStatefulWidget {
 }
 
 class _MushafScreenState extends ConsumerState<MushafScreen> {
+  bool _showReviewNotice = true;
   late final PageController _controller;
   late final Future<Map<String, dynamic>> _data;
   int _page = 1;
@@ -319,7 +321,14 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
               ],
             ),
           ),
-          body: pages == null || surahs == null
+          body: Column(
+            children: [
+              if (_showReviewNotice)
+                MushafReviewNotice(
+                  page: _page,
+                  onClose: () => setState(() => _showReviewNotice = false),
+                ),
+              Expanded(child: pages == null || surahs == null
               ? Center(child: snapshot.hasError
                   ? const Text('تعذر فتح المصحف المحلي')
                   : const CircularProgressIndicator())
@@ -330,6 +339,9 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                   itemBuilder: (_, index) =>
                       _pageView(index + 1, pages[index] as List<dynamic>, surahs),
                 ),
+              ),
+            ],
+          ),
         );
       },
     );

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/developer_contact.dart';
 import '../aod/always_on_screen.dart';
 import 'pages/appearance_settings_page.dart';
 import 'pages/azkar_settings_page.dart';
@@ -111,6 +112,17 @@ class SettingsScreen extends ConsumerWidget {
         body: ListView(
           padding: const EdgeInsets.symmetric(vertical: 12),
           children: [
+            buildSettingsCard(
+              isDark: isDark,
+              child: ListTile(
+                leading: const Icon(Icons.send_outlined),
+                title: const Text('التواصل مع المطور'),
+                subtitle: const Text('t.me/ZAKARIAALMHTRF',
+                    textDirection: TextDirection.ltr,
+                    textAlign: TextAlign.right),
+                onTap: () => openDeveloperChat(context),
+              ),
+            ),
             _entry(
               context,
               isDark: isDark,

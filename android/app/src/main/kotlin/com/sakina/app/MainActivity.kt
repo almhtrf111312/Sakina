@@ -127,6 +127,21 @@ class MainActivity : FlutterActivity() {
             val url = when (call.method) {
                 "openTanzilSource" -> "https://tanzil.net/download/"
                 "openDeveloperChannel" -> "https://t.me/flowpospro"
+                "openDeveloperChat" -> {
+                    val draft = call.arguments as? String ?: ""
+                    val telegram = Uri.parse("tg://resolve").buildUpon()
+                        .appendQueryParameter("domain", "ZAKARIAALMHTRF")
+                        .appendQueryParameter("text", draft)
+                        .build()
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, telegram))
+                        result.success(null)
+                        return@setMethodCallHandler
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        Uri.parse("https://t.me/ZAKARIAALMHTRF").buildUpon()
+                            .appendQueryParameter("text", draft).build().toString()
+                    }
+                }
                 else -> null
             }
             if (url != null) {
