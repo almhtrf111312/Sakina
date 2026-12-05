@@ -43,12 +43,6 @@ class MainActivity : FlutterActivity() {
 
     private var bookPdfBridge: BookPdfBridge? = null
 
-    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        bookPdfBridge?.close()
-        bookPdfBridge = null
-        super.cleanUpFlutterEngine(flutterEngine)
-    }
-
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         bookPdfBridge = BookPdfBridge(this, flutterEngine.dartExecutor.binaryMessenger)
@@ -209,6 +203,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        bookPdfBridge?.close()
+        bookPdfBridge = null
         azkarReminderSink = null
         EventChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.sakina.app/azkar_reminders").setStreamHandler(null)
