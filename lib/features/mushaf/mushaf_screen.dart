@@ -98,34 +98,122 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   String _surahName(List<dynamic> surahs, int index) =>
       (surahs[index - 1] as Map<String, dynamic>)['name'] as String;
 
-  void _showIndex(List<dynamic> surahs) {
-    showModalBottomSheet<void>(
+  static String _searchKey(String value) => value
+      .replaceAll(RegExp(r'[\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06ED]'), '')
+      .replaceAll(RegExp('[أإآٱ]'), 'ا')
+      .replaceAll('ى', 'ي')
+      .replaceFirst(RegExp(r'^سورة\s+'), '')
+      .trim();
+
+  Future<void> _showIndex(List<dynamic> surahs) async {
+    var query = '';
+    final index = surahs.cast<Map<String, dynamic>>().indexed.toList();
+    final page = await showModalBottomSheet<int>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (sheetContext) => SafeArea(child: SizedBox(
-        height: MediaQuery.sizeOf(sheetContext).height * .72,
-        child: Column(children: [
-          const Text('فهرس السور', style: TextStyle(fontSize: 20,
-              fontWeight: FontWeight.bold)),
-          Expanded(child: ListView.builder(
-            itemCount: 114,
-            itemBuilder: (_, i) {
-              final surah = surahs[i] as Map<String, dynamic>;
-              return ListTile(
-                leading: Text(_digits(i + 1)),
-                title: Text(surah['name'] as String),
-                subtitle: Text('صفحة ${_digits(surah['page'] as int)}'),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _goTo(surah['page'] as int);
-                },
-              );
-            },
-          )),
-        ]),
-      )),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, update) => Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+          child: SafeArea(
+            child: SizedBox(
+              height: MediaQuery.sizeOf(context).height * .64,
+              child: Column(children: [
+                const Text('فهرس السور', style: TextStyle(
+                  fontSize: 20, fontWeight: FontWeight.bold,
+                )),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: TextField(
+                    textDirection: TextDirection.rtl,
+                    decoration: const InputDecoration(
+                      hintText: 'ابحث عن سورة',
+                      prefixIcon: Icon(Icons.search),
+                    ),
+                    onChanged: (text) => update(() => query = _searchKey(text)),
+                  ),
+                ),
+                Expanded(child: Builder(builder: (context) {
+                  final matches = index.where((entry) =>
+                    _searchKey(entry.$2['name'] as String).contains(query),
+                  ).toList();
+                  if (matches.isEmpty) {
+                    return const Center(child: Text('لا توجد سور مطابقة'));
+                  }
+                  return ListView.builder(
+                    key: ValueKey(query),
+                    itemCount: matches.length,
+                    itemBuilder: (_, i) {
+                      final (number, surah) = matches[i];
+                      final page = surah['page'] as int;
+                      return ListTile(
+                        leading: Text(_digits(number + 1)),
+                        title: Text(surah['name'] as String),
+                        subtitle: Text('صفحة ${_digits(page)}'),
+                        onTap: () => Navigator.pop(sheetContext, page),
+                      );
+                    },
+                  );
+                })),
+              ]),
+            ),
+          ),
+        ),
+      ),
     );
+    if (mounted && page != null) _goTo(page);
+  }
+
+  Future<void> _reportPage(List<dynamic> verses, List<dynamic> surahs) async {
+    final page = _page;
+    final chapters = verses.map((verse) => (verse as List<dynamic>)[0] as int).toSet();
+    final names = chapters.map((chapter) => _surahName(surahs, chapter)).toList();
+    if (names.isEmpty) return;
+    var selected = names.first;
+    final surah = await showDialog<String>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: const Text('ملاحظة على المصحف'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(mushafReviewDetails),
+              const SizedBox(height: 8),
+              Text('صفحة ${_digits(page)}'),
+              if (names.length == 1)
+                Text('سورة $selected')
+              else
+                DropdownButton<String>(
+                  isExpanded: true,
+                  value: selected,
+                  items: [
+                    for (final name in names)
+                      DropdownMenuItem(value: name, child: Text('سورة $name')),
+                  ],
+                  onChanged: (name) {
+                    if (name != null) update(() => selected = name);
+                  },
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: const Text('إلغاء'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, selected),
+              child: const Text('التواصل مع المطور'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (mounted && surah != null) {
+      await openDeveloperChat(context, mushafPage: page, surah: surah);
+    }
   }
 
   Future<void> _choosePage() async {
@@ -310,6 +398,13 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                   child: FittedBox(fit: BoxFit.scaleDown,
                     child: Text('${_digits(_page)} / ٦٠٤')),
                 )),
+                IconButton(
+                  tooltip: 'الإبلاغ عن ملاحظة في المصحف',
+                  color: Colors.amber.shade800,
+                  icon: const Icon(Icons.error_outline),
+                  onPressed: pages == null || surahs == null ? null
+                      : () => _reportPage(pages[_page - 1] as List<dynamic>, surahs),
+                ),
                 IconButton(tooltip: 'الفهرس', icon: const Icon(Icons.list_alt_rounded),
                   onPressed: surahs == null ? null : () => _showIndex(surahs)),
                 IconButton(tooltip: 'علامات القراءة', icon: const Icon(Icons.bookmark_add_outlined),

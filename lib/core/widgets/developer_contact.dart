@@ -6,10 +6,15 @@ const mushafReviewTitle = 'المصحف في النسخة التجريبية ق�
 const mushafReviewDetails =
     'إذا لاحظت خطأً في التشكيل أو الأحرف، يرجى التواصل مع المطور.';
 
-Future<void> openDeveloperChat(BuildContext context, {int? mushafPage}) async {
+Future<void> openDeveloperChat(
+  BuildContext context, {
+  int? mushafPage,
+  String? surah,
+}) async {
   final draft = mushafPage == null
       ? 'السلام عليكم، لدي ملاحظة بخصوص تطبيق المؤذّن.'
-      : 'السلام عليكم، لدي ملاحظة على المصحف في تطبيق المؤذّن، صفحة $mushafPage.';
+      : 'السلام عليكم، لدي ملاحظة على المصحف في تطبيق المؤذّن، صفحة $mushafPage.'
+          '${surah == null ? '' : ' السورة: $surah.'}';
   try {
     await const MethodChannel('com.sakina.app/external_link')
         .invokeMethod<void>('openDeveloperChat', draft);
