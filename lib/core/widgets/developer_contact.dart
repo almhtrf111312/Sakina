@@ -15,6 +15,15 @@ Future<void> openDeveloperChat(
       ? 'السلام عليكم، لدي ملاحظة بخصوص تطبيق المؤذّن.'
       : 'السلام عليكم، لدي ملاحظة على المصحف في تطبيق المؤذّن، صفحة $mushafPage.'
           '${surah == null ? '' : ' السورة: $surah.'}';
+  if (mushafPage != null) {
+    // Telegram may retain an existing conversation draft. Keep the report
+    // available to paste even when the receiving client retains that draft.
+    try {
+      await Clipboard.setData(ClipboardData(text: draft));
+    } on PlatformException {
+      // The deep link is still usable if the clipboard is unavailable.
+    }
+  }
   try {
     await const MethodChannel('com.sakina.app/external_link')
         .invokeMethod<void>('openDeveloperChat', draft);
@@ -38,10 +47,10 @@ void _showLinkFallback(BuildContext context) {
 }
 
 class MushafReviewNotice extends StatelessWidget {
-  const MushafReviewNotice({super.key, required this.onClose, this.page});
+  const MushafReviewNotice({super.key, required this.onClose, this.onContact});
 
   final VoidCallback onClose;
-  final int? page;
+  final VoidCallback? onContact;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +73,7 @@ class MushafReviewNotice extends StatelessWidget {
                   Text(mushafReviewDetails,
                     style: TextStyle(color: colors.onSecondaryContainer, fontSize: 12)),
                   TextButton(
-                    onPressed: () => openDeveloperChat(context, mushafPage: page),
+                    onPressed: onContact ?? () => openDeveloperChat(context),
                     child: const Text('t.me/ZAKARIAALMHTRF',
                       textDirection: TextDirection.ltr),
                   ),

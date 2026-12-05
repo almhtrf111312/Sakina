@@ -55,6 +55,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   late final PageController _controller;
   late final Future<Map<String, dynamic>> _data;
   int _page = 1;
+  int? _indexedSurah;
   List<int> _bookmarks = [];
   double _fontSize = 23;
 
@@ -88,7 +89,10 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
 
   void _rememberPage(int page) {
     if (_page == page) return;
-    setState(() => _page = page);
+    setState(() {
+      _page = page;
+      _indexedSurah = null;
+    });
     ref.read(sharedPreferencesProvider).setInt('mushaf_last_page', page);
   }
 
@@ -108,7 +112,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   Future<void> _showIndex(List<dynamic> surahs) async {
     var query = '';
     final index = surahs.cast<Map<String, dynamic>>().indexed.toList();
-    final page = await showModalBottomSheet<int>(
+    final destination = await showModalBottomSheet<(int, int)>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -150,7 +154,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                         leading: Text(_digits(number + 1)),
                         title: Text(surah['name'] as String),
                         subtitle: Text('صفحة ${_digits(page)}'),
-                        onTap: () => Navigator.pop(sheetContext, page),
+                        onTap: () => Navigator.pop(sheetContext, (page, number + 1)),
                       );
                     },
                   );
@@ -161,15 +165,23 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
         ),
       ),
     );
-    if (mounted && page != null) _goTo(page);
+    if (mounted && destination != null) {
+      _goTo(destination.$1);
+      _indexedSurah = destination.$2;
+    }
   }
 
-  Future<void> _reportPage(List<dynamic> verses, List<dynamic> surahs) async {
-    final page = _page;
+  Future<void> _reportPage(List<dynamic> pages, List<dynamic> surahs) async {
+    final visibleIndex = _controller.hasClients ? _controller.page?.round() : null;
+    final page = ((visibleIndex ?? _page - 1) + 1).clamp(1, pages.length);
+    final verses = pages[page - 1] as List<dynamic>;
     final chapters = verses.map((verse) => (verse as List<dynamic>)[0] as int).toSet();
     final names = chapters.map((chapter) => _surahName(surahs, chapter)).toList();
     if (names.isEmpty) return;
-    var selected = names.first;
+    final indexedSurah = _indexedSurah;
+    var selected = indexedSurah != null && chapters.contains(indexedSurah)
+        ? _surahName(surahs, indexedSurah)
+        : names.first;
     final surah = await showDialog<String>(
       context: context,
       builder: (dialog) => StatefulBuilder(
@@ -180,6 +192,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(mushafReviewDetails),
+              const Text('يمكنك لصق نص البلاغ إذا ظهرت مسودة قديمة في تيليجرام.'),
               const SizedBox(height: 8),
               Text('صفحة ${_digits(page)}'),
               if (names.length == 1)
@@ -403,7 +416,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                   color: Colors.amber.shade800,
                   icon: const Icon(Icons.error_outline),
                   onPressed: pages == null || surahs == null ? null
-                      : () => _reportPage(pages[_page - 1] as List<dynamic>, surahs),
+                      : () => _reportPage(pages, surahs),
                 ),
                 IconButton(tooltip: 'الفهرس', icon: const Icon(Icons.list_alt_rounded),
                   onPressed: surahs == null ? null : () => _showIndex(surahs)),
@@ -420,7 +433,8 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
             children: [
               if (_showReviewNotice)
                 MushafReviewNotice(
-                  page: _page,
+                  onContact: pages == null || surahs == null
+                      ? null : () => _reportPage(pages, surahs),
                   onClose: () => setState(() => _showReviewNotice = false),
                 ),
               Expanded(child: pages == null || surahs == null
