@@ -45,7 +45,17 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        bookPdfBridge = BookPdfBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        bookPdfBridge = BookPdfBridge(this, flutterEngine.dartExecutor.binaryMessenger) { fullscreen ->
+            val bars = androidx.core.view.WindowInsetsCompat.Type.systemBars()
+            val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+            if (fullscreen) {
+                controller.systemBarsBehavior =
+                    androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.hide(bars)
+            } else {
+                controller.show(bars)
+            }
+        }
 
         EventChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.sakina.app/azkar_reminders").setStreamHandler(object : EventChannel.StreamHandler {

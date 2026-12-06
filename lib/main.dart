@@ -22,6 +22,7 @@ import 'features/azkar/azkar_screen.dart';
 import 'features/azkar/azkar_list_screen.dart';
 import 'domain/models/azkar_model.dart';
 import 'features/mushaf/mushaf_screen.dart';
+import 'features/mushaf/mushaf_fullscreen.dart';
 import 'features/qibla/qibla_screen.dart';
 import 'features/tasbih/tasbih_screen.dart';
 import 'features/settings/settings_screen.dart';
@@ -407,7 +408,8 @@ class _SakinaShellState extends ConsumerState<SakinaShell>
               Expanded(child: _screenFor(currentTab)),
             ])
           : _screenFor(currentTab),
-      bottomNavigationBar: Container(
+      bottomNavigationBar: currentTab == 2 && ref.watch(mushafFullscreenProvider)
+          ? null : Container(
         decoration: BoxDecoration(
           color: theme.colorScheme.surface,
           border: Border(

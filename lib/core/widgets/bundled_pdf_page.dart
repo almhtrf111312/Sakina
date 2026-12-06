@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class BundledPdfPage extends StatefulWidget {
-  const BundledPdfPage({super.key, required this.book, required this.page});
+  const BundledPdfPage({super.key, required this.book, required this.page, this.onTap});
 
   final String book;
   final int page;
+  final VoidCallback? onTap;
 
   @override
   State<BundledPdfPage> createState() => _BundledPdfPageState();
@@ -44,11 +45,15 @@ class _BundledPdfPageState extends State<BundledPdfPage> {
               label: const Text('تعذّر فتح الصفحة. إعادة المحاولة'),
             ));
           }
-          return InteractiveViewer(
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: InteractiveViewer(
             maxScale: 4,
             child: SizedBox.expand(
               child: Image.memory(bytes, fit: BoxFit.contain,
                   semanticLabel: 'صفحة ${widget.page}'),
+            ),
             ),
           );
         },

@@ -6,6 +6,7 @@ import '../../core/widgets/developer_contact.dart';
 import '../../data/location/location_service.dart';
 import '../../data/settings/settings_repository.dart';
 import '../aod/always_on_screen.dart';
+import '../mushaf/mushaf_fullscreen.dart';
 import '../location/location_picker_screen.dart';
 import '../location/gps_location_button.dart';
 import '../settings/widgets/settings_common.dart';
@@ -42,14 +43,17 @@ class _FirstRunGateState extends State<FirstRunGate> {
       : done!
           ? Column(
                   children: [
-                    if (_showReviewNotice) Material(
+                    if (_showReviewNotice) Consumer(builder: (context, ref, _) {
+                      if (ref.watch(mushafFullscreenProvider)) return const SizedBox.shrink();
+                      return Material(
                       child: SafeArea(
                         bottom: false,
                         child: MushafReviewNotice(
                           onClose: () => setState(() => _showReviewNotice = false),
                         ),
                       ),
-                    ),
+                      );
+                    }),
                     Expanded(key: const ValueKey('app-shell'), child: widget.child),
                   ],
                 )

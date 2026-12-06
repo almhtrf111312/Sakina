@@ -21,12 +21,14 @@ void main() {
     expect([for (final page in pages) ...(page as List)].length, 6236);
   });
 
-  test('both original PDF books are bundled', () async {
-    for (final name in ['mushaf.pdf.00', 'hisn-al-muslim.pdf']) {
-      final bytes = await rootBundle.load('assets/books/$name');
-      expect(ascii.decode(bytes.buffer.asUint8List(bytes.offsetInBytes, 5)),
-          '%PDF-');
-    }
+  test('the searchable Hisn text contains all chapters and source notes', () async {
+    final chapters = jsonDecode(await rootBundle.loadString(
+        'assets/books/hisn-al-muslim.json')) as List;
+    expect(chapters.length, 135);
+    final paragraphs = chapters.expand((chapter) => chapter['paragraphs'] as List);
+    expect(paragraphs.length, 291);
+    expect(paragraphs.expand((paragraph) => paragraph['notes'] as List).length, 314);
+    expect(chapters.every((chapter) => chapter['page'] is int), isTrue);
   });
 
   test('all original Mushaf PDF segments are bundled in order', () async {

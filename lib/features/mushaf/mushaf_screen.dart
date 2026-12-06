@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/settings/settings_repository.dart';
+import 'mushaf_fullscreen.dart';
 
 final mushafDataProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final index = await rootBundle.loadString('assets/data/mushaf_pages.json');
@@ -22,6 +23,30 @@ class MushafScreen extends ConsumerStatefulWidget {
 
 class _MushafScreenState extends ConsumerState<MushafScreen> {
   bool _showReviewNotice = true;
+  bool _fullScreen = true;
+  bool _showFullscreenHint = false;
+  late final StateController<bool> _fullscreenState;
+
+  Future<void> _setSystemBars(bool fullscreen) async {
+    try {
+      await const MethodChannel('com.sakina.app/book_pdf')
+          .invokeMethod<void>('setFullscreen', fullscreen);
+    } on PlatformException {
+      // In-app chrome can still be hidden.
+    } on MissingPluginException {
+      // Android supplies the system bar controls.
+    }
+  }
+
+  void _toggleFullscreen() {
+    setState(() {
+      _fullScreen = !_fullScreen;
+      _showFullscreenHint = false;
+    });
+    _fullscreenState.state = _fullScreen;
+    _setSystemBars(_fullScreen);
+  }
+
   late final PageController _controller;
   late final Future<Map<String, dynamic>> _data;
   int _page = 1;
@@ -31,7 +56,16 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   @override
   void initState() {
     super.initState();
+    _fullscreenState = ref.read(mushafFullscreenProvider.notifier);
     final prefs = ref.read(sharedPreferencesProvider);
+    final visits = prefs.getInt('mushaf_fullscreen_hint_visits') ?? 0;
+    _showFullscreenHint = visits < 2;
+    if (_showFullscreenHint) prefs.setInt('mushaf_fullscreen_hint_visits', visits + 1);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _fullscreenState.state = _fullScreen;
+      _setSystemBars(_fullScreen);
+    });
     _page = (prefs.getInt('mushaf_last_page') ?? 2).clamp(2, 604);
     final stored = prefs.getStringList('mushaf_bookmarks');
     final legacy = prefs.getInt('mushaf_bookmark');
@@ -45,6 +79,11 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
 
   @override
   void dispose() {
+    if (_fullScreen) _setSystemBars(false);
+    final fullscreen = _fullscreenState;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (fullscreen.mounted) fullscreen.state = false;
+    });
     _controller.dispose();
     super.dispose();
   }
@@ -275,8 +314,13 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
         final data = snapshot.data;
         final surahs = data?['surahs'] as List<dynamic>?;
         final pages = data?['pages'] as List<dynamic>?;
-        return Scaffold(
-          appBar: AppBar(
+        return PopScope(
+          canPop: !_fullScreen,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && _fullScreen) _toggleFullscreen();
+          },
+          child: Scaffold(
+          appBar: _fullScreen ? null : AppBar(
             automaticallyImplyLeading: false,
             titleSpacing: 4,
             title: Row(
@@ -302,13 +346,13 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
           ),
           body: Column(
             children: [
-              if (_showReviewNotice)
+              if (!_fullScreen && _showReviewNotice)
                 MushafReviewNotice(
                   onContact: pages == null || surahs == null || _page == 1
                       ? null : () => _reportPage(pages, surahs),
                   onClose: () => setState(() => _showReviewNotice = false),
                 ),
-              if (pages != null && surahs != null && _page > 1)
+              if (!_fullScreen && pages != null && surahs != null && _page > 1)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   child: Text(
@@ -326,15 +370,33 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
               ? Center(child: snapshot.hasError
                   ? const Text('تعذر فتح المصحف المحلي')
                   : const CircularProgressIndicator())
-              : PageView.builder(
+              : Stack(
+                fit: StackFit.expand,
+                children: [
+                  PageView.builder(
                   controller: _controller,
                   itemCount: 604,
                   onPageChanged: (index) => _rememberPage(index + 1),
                   itemBuilder: (_, index) =>
-                      BundledPdfPage(book: 'mushaf', page: index + 1),
-                ),
+                      BundledPdfPage(
+                        book: 'mushaf', page: index + 1,
+                        onTap: _toggleFullscreen,
+                      ),
+                  ),
+                  if (_showFullscreenHint)
+                    const Positioned(
+                      left: 12, right: 12, bottom: 18,
+                      child: IgnorePointer(
+                        child: Center(
+                          child: Chip(label: Text('انقر مرة لإظهار الأدوات أو إخفائها')),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               ),
             ],
+          ),
           ),
         );
       },

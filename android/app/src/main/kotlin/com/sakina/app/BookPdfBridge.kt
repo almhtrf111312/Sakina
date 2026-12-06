@@ -14,7 +14,11 @@ import java.io.File
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-internal class BookPdfBridge(context: Context, messenger: BinaryMessenger) {
+internal class BookPdfBridge(
+    context: Context,
+    messenger: BinaryMessenger,
+    private val setFullscreen: (Boolean) -> Unit
+) {
     private val app = context.applicationContext
     private val channel = MethodChannel(messenger, "com.sakina.app/book_pdf")
     private val worker = Executors.newSingleThreadExecutor()
@@ -23,6 +27,11 @@ internal class BookPdfBridge(context: Context, messenger: BinaryMessenger) {
 
     init {
         channel.setMethodCallHandler { call, result ->
+            if (call.method == "setFullscreen") {
+                setFullscreen(call.arguments == true)
+                result.success(null)
+                return@setMethodCallHandler
+            }
             if (call.method != "renderPage") {
                 result.notImplemented()
                 return@setMethodCallHandler
@@ -31,7 +40,6 @@ internal class BookPdfBridge(context: Context, messenger: BinaryMessenger) {
             val page = call.argument<Int>("page")
             val filename = when (book) {
                 "mushaf" -> "mushaf.pdf"
-                "hisn" -> "hisn-al-muslim.pdf"
                 else -> null
             }
             if (filename == null || page == null || page < 1) {
