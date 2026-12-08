@@ -99,6 +99,25 @@ class MainActivity : FlutterActivity() {
         }
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
+            "com.sakina.app/tv_launcher").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "openHomeSettings" -> try {
+                    startActivity(Intent(android.provider.Settings.ACTION_HOME_SETTINGS))
+                    result.success(null)
+                } catch (e: Exception) {
+                    result.error("HOME_SETTINGS_UNAVAILABLE", e.message, null)
+                }
+                "isDefaultHome" -> {
+                    val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                    val resolved = packageManager.resolveActivity(homeIntent,
+                        PackageManager.MATCH_DEFAULT_ONLY)
+                    result.success(resolved?.activityInfo?.packageName == packageName)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.sakina.app/app_info").setMethodCallHandler { call, result ->
             if (call.method != "installedVersion") {
                 result.notImplemented()

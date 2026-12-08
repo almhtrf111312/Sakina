@@ -15,6 +15,7 @@ import 'pages/notifications_settings_page.dart';
 import 'pages/qibla_settings_page.dart';
 import 'pages/prayer_silence_settings_page.dart';
 import 'pages/widgets_settings_page.dart';
+import 'pages/tv_launcher_settings_page.dart';
 import 'widgets/permission_check_screen.dart';
 import 'widgets/settings_common.dart';
 
@@ -185,6 +186,15 @@ class SettingsScreen extends ConsumerWidget {
               title: 'بوصلة القبلة',
               subtitle: 'وحدة المسافة والاهتزاز عند محاذاة القبلة',
               page: const QiblaSettingsPage(),
+            ),
+            _entry(
+              context,
+              isDark: isDark,
+              primary: primary,
+              icon: Icons.tv_rounded,
+              title: 'وضع التلفاز واللانشر',
+              subtitle: 'اختيار سكينة كشاشة رئيسية على Android TV والأجهزة المتوافقة',
+              page: const TvLauncherSettingsPage(),
             ),
             _entry(
               context,
