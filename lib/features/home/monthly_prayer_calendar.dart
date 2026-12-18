@@ -65,9 +65,15 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    String digits(String text) => settings.numeralType == NumeralType.arabic
-        ? AppDateUtils.toArabicDigits(text)
-        : text;
+    // Keep calendar dates and prayer times in Western numerals regardless of
+    // the app-wide numeral preference, as requested for this calendar view.
+    String digits(String text) => text.replaceAllMapped(
+          RegExp(r'[٠-٩۰-۹]'),
+          (match) {
+            final code = match[0]!.runes.first;
+            return String.fromCharCode(code >= 0x06F0 ? code - 0x06F0 + 0x30 : code - 0x0660 + 0x30);
+          },
+        );
 
     // Use related hues derived from the active theme so each prayer column is
     // easy to track across a wide table, while remaining legible in both themes.
@@ -98,7 +104,8 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
             textAlign: TextAlign.center,
             textDirection: ltr ? TextDirection.ltr : null,
             style: theme.textTheme.bodySmall?.copyWith(
-              fontWeight: bold ? FontWeight.bold : null,
+              fontFamily: 'Cairo',
+              fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
             ),
           ),
         );
@@ -121,7 +128,10 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
                     children: [
                       Text(
                         digits('${AppDateUtils.hijriMonthsAr[month.month - 1]} ${month.year} هـ'),
-                        style: theme.textTheme.titleMedium,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontFamily: 'Cairo',
+                          fontWeight: FontWeight.w600,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                       if (city.isNotEmpty) Text(city, textAlign: TextAlign.center),
