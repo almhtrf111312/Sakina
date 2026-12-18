@@ -1,5 +1,4 @@
 import 'dart:convert';
-import '../../core/widgets/developer_contact.dart';
 import '../../core/widgets/bundled_pdf_page.dart';
 
 import 'package:flutter/material.dart';
@@ -22,7 +21,6 @@ class MushafScreen extends ConsumerStatefulWidget {
 }
 
 class _MushafScreenState extends ConsumerState<MushafScreen> {
-  bool _showReviewNotice = true;
   bool _fullScreen = true;
   bool _showFullscreenHint = false;
   late final StateController<bool> _fullscreenState;
@@ -202,7 +200,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(mushafReviewDetails),
+              const Text('صف الصفحة والسورة، ثم أرسل ملاحظتك للمطوّر.'),
               const Text('يمكنك لصق نص البلاغ إذا ظهرت مسودة قديمة في تيليجرام.'),
               const SizedBox(height: 8),
               Text('صفحة ${_digits(page)}'),
@@ -346,12 +344,6 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
           ),
           body: Column(
             children: [
-              if (!_fullScreen && _showReviewNotice)
-                MushafReviewNotice(
-                  onContact: pages == null || surahs == null || _page == 1
-                      ? null : () => _reportPage(pages, surahs),
-                  onClose: () => setState(() => _showReviewNotice = false),
-                ),
               if (!_fullScreen && pages != null && surahs != null && _page > 1)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

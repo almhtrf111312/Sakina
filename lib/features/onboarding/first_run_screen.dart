@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/widgets/developer_contact.dart';
 import '../../data/location/location_service.dart';
 import '../../data/settings/settings_repository.dart';
 import '../aod/always_on_screen.dart';
@@ -23,7 +22,6 @@ class FirstRunGate extends StatefulWidget {
 
 class _FirstRunGateState extends State<FirstRunGate> {
   bool? done;
-  bool _showReviewNotice = false;
 
   @override
   void initState() {
@@ -41,26 +39,8 @@ class _FirstRunGateState extends State<FirstRunGate> {
   Widget build(BuildContext context) => done == null
       ? const Scaffold(body: Center(child: CircularProgressIndicator()))
       : done!
-          ? Column(
-                  children: [
-                    if (_showReviewNotice) Consumer(builder: (context, ref, _) {
-                      if (ref.watch(mushafFullscreenProvider)) return const SizedBox.shrink();
-                      return Material(
-                      child: SafeArea(
-                        bottom: false,
-                        child: MushafReviewNotice(
-                          onClose: () => setState(() => _showReviewNotice = false),
-                        ),
-                      ),
-                      );
-                    }),
-                    Expanded(key: const ValueKey('app-shell'), child: widget.child),
-                  ],
-                )
-          : FirstRunScreen(onDone: () => setState(() {
-              done = true;
-              _showReviewNotice = true;
-            }));
+          ? widget.child
+          : FirstRunScreen(onDone: () => setState(() => done = true));
 }
 
 class FirstRunScreen extends ConsumerStatefulWidget {

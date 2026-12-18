@@ -69,7 +69,19 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
         ? AppDateUtils.toArabicDigits(text)
         : text;
 
-    Widget cell(String text, {bool bold = false, bool ltr = false}) => Padding(
+    // Use related hues derived from the active theme so each prayer column is
+    // easy to track across a wide table, while remaining legible in both themes.
+    final baseHue = HSLColor.fromColor(colors.primary);
+    final columnColors = List<Color>.generate(6, (index) {
+      final hue = (baseHue.hue + index * 43.0) % 360;
+      return baseHue.withHue(hue).withSaturation(
+        (baseHue.saturation * 0.55).clamp(0.20, 0.42).toDouble(),
+      ).withLightness(theme.brightness == Brightness.dark ? 0.26 : 0.93).toColor();
+    });
+
+    Widget cell(String text, {bool bold = false, bool ltr = false, Color? background}) =>
+        Container(
+          color: background,
           padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
           child: Text(
             digits(text),
@@ -127,9 +139,10 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
                             TableRow(
                               decoration: BoxDecoration(color: colors.surfaceContainerHighest),
                               children: [
-                                cell('اليوم', bold: true),
-                                for (final label in _prayers.values)
-                                  cell(label, bold: true),
+                                cell('اليوم', bold: true, background: columnColors[0]),
+                                for (var i = 0; i < _prayers.values.length; i++)
+                                  cell(_prayers.values.elementAt(i), bold: true,
+                                      background: columnColors[i + 1]),
                               ],
                             ),
                           ],
@@ -155,16 +168,17 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
                                     ),
                                     children: [
                                       cell('${hijri.day}\n${date.day}/${date.month}',
-                                          bold: isToday, ltr: true),
-                                      for (final name in _prayers.keys)
+                                          bold: isToday, ltr: true, background: columnColors[0]),
+                                      for (var i = 0; i < _prayers.keys.length; i++)
                                         cell(
-                                          day.times[name] == null
+                                          day.times[_prayers.keys.elementAt(i)] == null
                                               ? '—'
                                               : AppDateUtils.formatPrayerTime(
-                                                  day.times[name]!.toLocal(),
+                                                  day.times[_prayers.keys.elementAt(i)]!.toLocal(),
                                                   is24Hour: settings.use24HourTime,
                                                 ),
                                           ltr: true,
+                                          background: columnColors[i + 1],
                                         ),
                                     ],
                                   ),
