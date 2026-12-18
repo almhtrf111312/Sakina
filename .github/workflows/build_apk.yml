@@ -52,7 +52,18 @@ jobs:
         run: flutter pub get
 
       - name: Test navigation and daily azkar reset
-        run: flutter test --no-pub
+        run: |
+          set -o pipefail
+          flutter test --no-pub --reporter expanded 2>&1 | tee "$RUNNER_TEMP/flutter-test.log"
+
+      - name: Preserve test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: flutter-test-log-${{ github.run_id }}
+          path: ${{ runner.temp }}/flutter-test.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Build single compressed release APK
         id: apk
