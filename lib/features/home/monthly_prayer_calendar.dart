@@ -75,13 +75,23 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
     final columnColors = List<Color>.generate(6, (index) {
       final hue = (baseHue.hue + index * 43.0) % 360;
       return baseHue.withHue(hue).withSaturation(
-        (baseHue.saturation * 0.55).clamp(0.20, 0.42).toDouble(),
-      ).withLightness(theme.brightness == Brightness.dark ? 0.26 : 0.93).toColor();
+        (baseHue.saturation * 0.68).clamp(0.28, 0.48).toDouble(),
+      ).withLightness(theme.brightness == Brightness.dark ? 0.24 : 0.90).toColor();
     });
+
+    Color headerColor(int index) => HSLColor.fromColor(columnColors[index])
+        .withLightness(theme.brightness == Brightness.dark ? 0.34 : 0.82)
+        .toColor();
 
     Widget cell(String text, {bool bold = false, bool ltr = false, Color? background}) =>
         Container(
-          color: background,
+          decoration: BoxDecoration(
+            color: background,
+            border: BorderDirectional(
+              end: BorderSide(color: colors.outlineVariant.withOpacity(0.55), width: 0.8),
+              bottom: BorderSide(color: colors.outlineVariant.withOpacity(0.28), width: 0.5),
+            ),
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
           child: Text(
             digits(text),
@@ -139,10 +149,10 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
                             TableRow(
                               decoration: BoxDecoration(color: colors.surfaceContainerHighest),
                               children: [
-                                cell('اليوم', bold: true, background: columnColors[0]),
+                                cell('اليوم', bold: true, background: headerColor(0)),
                                 for (var i = 0; i < _prayers.values.length; i++)
                                   cell(_prayers.values.elementAt(i), bold: true,
-                                      background: columnColors[i + 1]),
+                                      background: headerColor(i + 1)),
                               ],
                             ),
                           ],
