@@ -59,6 +59,17 @@ flutter:
         - asset: assets/fonts/Cairo-ExtraBold.ttf
           weight: 800
 
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansArabic.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansArabic.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansArabic.ttf
+          weight: 700
+
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf

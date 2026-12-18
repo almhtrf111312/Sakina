@@ -104,7 +104,7 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
             textAlign: TextAlign.center,
             textDirection: ltr ? TextDirection.ltr : null,
             style: theme.textTheme.bodySmall?.copyWith(
-              fontFamily: 'Cairo',
+              fontFamily: 'NotoSansArabic',
               fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
             ),
           ),
@@ -113,7 +113,9 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('التقويم الشهري')),
+        appBar: AppBar(
+          title: const Text('التقويم الشهري', style: TextStyle(fontFamily: 'NotoSansArabic')),
+        ),
         body: Column(
           children: [
             Row(
@@ -129,7 +131,7 @@ class _MonthlyPrayerCalendarState extends ConsumerState<MonthlyPrayerCalendar> {
                       Text(
                         digits('${AppDateUtils.hijriMonthsAr[month.month - 1]} ${month.year} هـ'),
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'NotoSansArabic',
                           fontWeight: FontWeight.w600,
                         ),
                         textAlign: TextAlign.center,
