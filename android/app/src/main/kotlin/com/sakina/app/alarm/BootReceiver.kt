@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.sakina.app.LauncherMode
 
 /**
  * BootReceiver — listens for:
@@ -46,6 +47,7 @@ class BootReceiver : BroadcastReceiver() {
     private fun handleReschedule(context: Context, triggerAction: String) {
         com.sakina.app.widget.SakinaTick.refresh(context)
         com.sakina.app.aod.AlwaysOnService.syncWithConfig(context)
+        LauncherMode.sync(context)
         PrayerSilenceScheduler.refresh(context)
         // Try to reschedule from stored prayer times
         if (triggerAction == android.app.AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED &&

@@ -81,6 +81,23 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
+  Widget _section(String title, bool isDark) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(22, 16, 22, 6),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontFamily: 'sans-serif',
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+          color: isDark
+              ? AppColors.nightTextSecondary
+              : AppColors.dayTextSecondary,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
@@ -113,17 +130,7 @@ class SettingsScreen extends ConsumerWidget {
         body: ListView(
           padding: const EdgeInsets.symmetric(vertical: 12),
           children: [
-            buildSettingsCard(
-              isDark: isDark,
-              child: ListTile(
-                leading: const Icon(Icons.send_outlined),
-                title: const Text('التواصل مع المطور'),
-                subtitle: const Text('t.me/ZAKARIAALMHTRF',
-                    textDirection: TextDirection.ltr,
-                    textAlign: TextAlign.right),
-                onTap: () => openDeveloperChat(context),
-              ),
-            ),
+            _section('الصلاة والمواقيت', isDark),
             _entry(
               context,
               isDark: isDark,
@@ -133,6 +140,7 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: 'طريقة الحساب، المذهب، تعديل الدقائق، التقويم الهجري',
               page: const LocationSettingsPage(),
             ),
+            _section('التنبيهات والصامت', isDark),
             _entry(
               context,
               isDark: isDark,
@@ -146,20 +154,12 @@ class SettingsScreen extends ConsumerWidget {
               context,
               isDark: isDark,
               primary: primary,
-              icon: Icons.widgets_outlined,
-              title: 'ودجت الشاشة الرئيسية',
-              subtitle: 'معاينة الأشكال وإضافتها',
-              page: const WidgetsSettingsPage(),
-            ),
-            _entry(
-              context,
-              isDark: isDark,
-              primary: primary,
               icon: Icons.do_not_disturb_on_outlined,
               title: 'الصامت أثناء الصلاة',
               subtitle: 'ضبط بداية الصامت ونهايته لكل صلاة',
               page: const PrayerSilenceSettingsPage(),
             ),
+            _section('المظهر والشاشة', isDark),
             _entry(
               context,
               isDark: isDark,
@@ -169,6 +169,18 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: 'السمة، اللون المميز، الخط، الأرقام، اللغة',
               page: const AppearanceSettingsPage(),
             ),
+            _entry(
+              context,
+              isDark: isDark,
+              primary: primary,
+              icon: Icons.phone_android,
+              title: 'الشاشة الدائمة',
+              subtitle:
+                  aodEnabled ? 'مفعلة' : 'معطلة - اضغط للضبط والمعاينة',
+              subtitleColor: aodEnabled ? primary : null,
+              page: const AlwaysOnScreen(),
+            ),
+            _section('الأذكار والقبلة', isDark),
             _entry(
               context,
               isDark: isDark,
@@ -187,28 +199,27 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: 'وحدة المسافة والاهتزاز عند محاذاة القبلة',
               page: const QiblaSettingsPage(),
             ),
+            _section('الجهاز', isDark),
+            _entry(
+              context,
+              isDark: isDark,
+              primary: primary,
+              icon: Icons.widgets_outlined,
+              title: 'ودجت الشاشة الرئيسية',
+              subtitle: 'معاينة الأشكال وإضافتها',
+              page: const WidgetsSettingsPage(),
+            ),
             _entry(
               context,
               isDark: isDark,
               primary: primary,
               icon: Icons.tv_rounded,
               title: 'وضع التلفاز واللانشر',
-              subtitle: 'اختيار سكينة كشاشة رئيسية على Android TV والأجهزة المتوافقة',
+              subtitle: 'يظهر فقط بعد تفعيله من هنا',
               page: const TvLauncherSettingsPage(),
             ),
-            _entry(
-              context,
-              isDark: isDark,
-              primary: primary,
-              icon: Icons.phone_android,
-              title: 'الشاشة الدائمة',
-              subtitle:
-                  aodEnabled ? 'مفعلة' : 'معطلة - اضغط للضبط والمعاينة',
-              subtitleColor: aodEnabled ? primary : null,
-              page: const AlwaysOnScreen(),
-            ),
-            // ─── حول التطبيق ───────────────────────────────────────────────
-            const SizedBox(height: 12),
+            _section('عن التطبيق', isDark),
+            const SizedBox(height: 4),
             buildSettingsCard(
               isDark: isDark,
               child: Padding(
@@ -230,7 +241,7 @@ class SettingsScreen extends ConsumerWidget {
                           ),
                           child: const Center(
                             child: Text(
-                              'س',
+                              'م',
                               style: TextStyle(
                                 fontFamily: 'Amiri',
                                 fontSize: 30,
@@ -309,7 +320,19 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
+            buildSettingsCard(
+              isDark: isDark,
+              child: ListTile(
+                leading: const Icon(Icons.send_outlined),
+                title: const Text('التواصل مع المطور'),
+                subtitle: const Text('t.me/ZAKARIAALMHTRF',
+                    textDirection: TextDirection.ltr,
+                    textAlign: TextAlign.right),
+                onTap: () => openDeveloperChat(context),
+              ),
+            ),
+            const SizedBox(height: 8),
             buildSettingsCard(
               isDark: isDark,
               child: Padding(

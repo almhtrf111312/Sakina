@@ -20,11 +20,10 @@ class TimeChangeReceiver : BroadcastReceiver() {
         val action = intent.action ?: return
         Log.i(TAG, "Time change event received: $action")
 
-        if (action == Intent.ACTION_TIME_CHANGED || action == Intent.ACTION_TIMEZONE_CHANGED) {
-            PrayerSilenceScheduler.replace(context, "[]")
-        } else {
-            PrayerSilenceScheduler.refresh(context)
-        }
+        // Re-evaluate the stored windows immediately so an ended silence period
+        // restores the phone even if the app is closed. Flutter rewrites the
+        // schedule with fresh prayer times the next time it runs.
+        PrayerSilenceScheduler.refresh(context)
         // Reschedule alarms
         AlarmScheduler.rescheduleFromStorage(context)
 

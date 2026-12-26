@@ -172,10 +172,10 @@ String prayerArabic(String key) {
 // ─── Layout pieces ───────────────────────────────────────────────────────────
 
 Widget buildSettingsCard({required Widget child, required bool isDark}) {
+  final color = isDark ? AppColors.nightSurface : AppColors.daySurface;
   return Container(
     margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
     decoration: BoxDecoration(
-      color: isDark ? AppColors.nightSurface : AppColors.daySurface,
       borderRadius: BorderRadius.circular(18),
       border: Border.all(
         color: isDark
@@ -183,7 +183,12 @@ Widget buildSettingsCard({required Widget child, required bool isDark}) {
             : Colors.black.withOpacity(0.04),
       ),
     ),
-    child: child,
+    child: Material(
+      color: color,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    ),
   );
 }
 

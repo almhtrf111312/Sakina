@@ -329,6 +329,8 @@ class _SakinaShellState extends ConsumerState<SakinaShell>
           event.trigger == 'android.intent.action.TIMEZONE_CHANGED' ||
           event.trigger == 'android.intent.action.DATE_CHANGED') {
         _checkDeviceTime(changed: true);
+        ref.invalidate(prayerTimesProvider);
+        ref.invalidate(prayerSilenceSyncProvider);
       }
     }, onError: (Object error) {
       debugPrint('Could not receive time changes: $error');

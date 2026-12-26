@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatf
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Helps the user opt in to Sakina as Android's Home app. Android owns the
-/// actual default-launcher choice and presents its own system confirmation UI.
+/// Lets the user opt in to Al Muadhan as Android's Home app. The launcher alias
+/// stays disabled until this switch is turned on, and Android still owns the
+/// actual default-launcher confirmation.
 class TvLauncherSettingsPage extends StatefulWidget {
   const TvLauncherSettingsPage({super.key});
 
@@ -14,6 +15,7 @@ class TvLauncherSettingsPage extends StatefulWidget {
 class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
     with WidgetsBindingObserver {
   static const _channel = MethodChannel('com.sakina.app/tv_launcher');
+  bool _enabled = false;
   bool _isDefaultHome = false;
   bool _checking = true;
   bool _busy = false;
@@ -42,10 +44,33 @@ class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
       return;
     }
     try {
-      final value = await _channel.invokeMethod<bool>('isDefaultHome') ?? false;
-      if (mounted) setState(() { _isDefaultHome = value; _checking = false; });
-    } on PlatformException {
+      final enabled = await _channel.invokeMethod<bool>('isLauncherEnabled') ?? false;
+      final home = await _channel.invokeMethod<bool>('isDefaultHome') ?? false;
+      if (mounted) {
+        setState(() {
+          _enabled = enabled;
+          _isDefaultHome = home;
+          _checking = false;
+        });
+      }
+    } catch (_) {
       if (mounted) setState(() => _checking = false);
+    }
+  }
+
+  Future<void> _setEnabled(bool enabled) async {
+    setState(() => _busy = true);
+    try {
+      await _channel.invokeMethod<bool>('setLauncherEnabled', enabled);
+      await _refresh();
+      if (enabled && mounted) await _openHomeSettings();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('تعذر تغيير وضع اللانشر على هذا الجهاز.'),
+      ));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -53,7 +78,7 @@ class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
     setState(() => _busy = true);
     try {
       await _channel.invokeMethod<void>('openHomeSettings');
-    } on PlatformException {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('تعذر فتح إعدادات الشاشة الرئيسية على هذا الجهاز.'),
@@ -86,35 +111,52 @@ class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(Icons.tv_rounded, size: 44, color: theme.colorScheme.primary),
               const SizedBox(height: 14),
-              const Text('اجعل سكينة الشاشة الرئيسية',
+              const Text('اجعل المؤذان الشاشة الرئيسية',
                 style: TextStyle(fontFamily: 'sans-serif', fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              Text('على أجهزة Android TV وGoogle TV المتوافقة، يمكنك اختيار سكينة كتطبيق الشاشة الرئيسية. سيعرض Android شاشة النظام لتأكيد الاختيار؛ لا يستطيع التطبيق تغييره من تلقاء نفسه.',
+              Text('وضع اللانشر مطفي افتراضياً. بعد تفعيله من هنا فقط يظهر المؤذان ضمن تطبيقات الشاشة الرئيسية، ثم يعرض Android شاشة النظام لتأكيد الاختيار.',
                 style: theme.textTheme.bodyMedium?.copyWith(height: 1.7)),
             ]),
           ),
           const SizedBox(height: 18),
+          Card(
+            child: SwitchListTile(
+              secondary: Icon(_enabled ? Icons.tv_rounded : Icons.tv_off_rounded,
+                color: theme.colorScheme.primary),
+              title: const Text('تفعيل وضع اللانشر',
+                style: TextStyle(fontFamily: 'sans-serif', fontWeight: FontWeight.bold)),
+              subtitle: Text(!isAndroid
+                  ? 'هذه الميزة متاحة على Android فقط.'
+                  : _enabled
+                      ? 'المؤذان ظاهر الآن ضمن تطبيقات الشاشة الرئيسية.'
+                      : 'المؤذان لا يطلب أن يكون اللانشر.'),
+              value: _enabled,
+              onChanged: isAndroid && !_busy && !_checking ? _setEnabled : null,
+            ),
+          ),
+          const SizedBox(height: 12),
           Card(child: ListTile(
             leading: Icon(_isDefaultHome ? Icons.check_circle : Icons.home_outlined,
               color: _isDefaultHome ? Colors.green : theme.colorScheme.primary),
             title: const Text('حالة الشاشة الرئيسية', style: TextStyle(fontFamily: 'sans-serif', fontWeight: FontWeight.bold)),
             subtitle: Text(_checking ? 'جارٍ التحقق…' : !isAndroid
                 ? 'هذه الميزة متاحة على Android فقط.'
-                : _isDefaultHome ? 'سكينة هي الشاشة الرئيسية الافتراضية.'
-                    : 'لم يتم اختيار سكينة كشاشة رئيسية.'),
+                : !_enabled ? 'فعّل وضع اللانشر أولاً.'
+                    : _isDefaultHome ? 'المؤذان هو الشاشة الرئيسية الافتراضية.'
+                        : 'لم يتم اختيار المؤذان كشاشة رئيسية.'),
           )),
           const SizedBox(height: 12),
           FilledButton.icon(
-            onPressed: isAndroid && !_busy ? _openHomeSettings : null,
+            onPressed: isAndroid && _enabled && !_busy ? _openHomeSettings : null,
             icon: _busy ? const SizedBox(width: 18, height: 18,
               child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.settings_rounded),
             label: const Text('اختيار الشاشة الرئيسية من إعدادات Android'),
           ),
           const SizedBox(height: 16),
-          const Text('للعودة إلى وضع الهاتف، اختر تطبيق الشاشة الرئيسية السابق من صفحة إعدادات Android نفسها. قد تختلف أسماء الخيارات وطريقة الوصول إليها بحسب الشركة المصنّعة.',
+          const Text('لإيقاف وضع اللانشر، أطفئ المفتاح أعلاه. إذا كان المؤذان هو الشاشة الرئيسية، اختر تطبيق الشاشة السابق من إعدادات Android. قد تختلف أسماء الخيارات بحسب الشركة المصنّعة.',
             style: TextStyle(fontFamily: 'sans-serif', height: 1.7)),
           const SizedBox(height: 12),
-          const Text('ملاحظة: دعم اختيار اللانشر يختلف بين أجهزة التلفاز وTV Box وإصدارات Android. اختيار سكينة هنا يجعلها تطبيق Home، لكنه لا يضمن أن كل جهاز سيشغّلها تلقائيًا بعد الإقلاع.',
+          const Text('ملاحظة: دعم اختيار اللانشر يختلف بين أجهزة التلفاز وTV Box وإصدارات Android. تفعيل هذا الوضع لا يضمن أن كل جهاز سيشغّل المؤذان تلقائيًا بعد الإقلاع.',
             style: TextStyle(fontFamily: 'sans-serif', fontSize: 12, height: 1.7)),
         ],
       ),

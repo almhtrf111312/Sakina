@@ -38,6 +38,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LauncherMode.sync(this)
         requestNotificationPermissionIfNeeded()
     }
 
@@ -107,11 +108,12 @@ class MainActivity : FlutterActivity() {
                 } catch (e: Exception) {
                     result.error("HOME_SETTINGS_UNAVAILABLE", e.message, null)
                 }
-                "isDefaultHome" -> {
-                    val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-                    val resolved = packageManager.resolveActivity(homeIntent,
-                        PackageManager.MATCH_DEFAULT_ONLY)
-                    result.success(resolved?.activityInfo?.packageName == packageName)
+                "isDefaultHome" -> result.success(LauncherMode.isDefaultHome(this))
+                "isLauncherEnabled" -> result.success(LauncherMode.isEnabled(this))
+                "setLauncherEnabled" -> {
+                    val enabled = call.arguments as? Boolean ?: false
+                    LauncherMode.setEnabled(this, enabled)
+                    result.success(LauncherMode.isEnabled(this))
                 }
                 else -> result.notImplemented()
             }
