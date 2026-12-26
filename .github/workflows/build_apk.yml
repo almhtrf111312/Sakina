@@ -51,6 +51,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify Mushaf letters and tashkeel
+        run: python3 tool/verify_mushaf.py
+
       - name: Test navigation and daily azkar reset
         run: |
           set -o pipefail

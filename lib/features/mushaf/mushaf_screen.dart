@@ -9,10 +9,25 @@ import '../../core/widgets/developer_contact.dart';
 import '../../data/settings/settings_repository.dart';
 import 'mushaf_fullscreen.dart';
 
-const _bismillahForms = [
+const bismillahForms = [
   'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
   'بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
 ];
+
+/// The scripture the reader shows for one ayah. Layout may place the opening
+/// Bismillah on its own line, but every source letter and tashkeel mark stays.
+String displayedScripture(int chapter, int verseNumber, String source) {
+  if (chapter != 1 && chapter != 9 && verseNumber == 1) {
+    for (final form in bismillahForms) {
+      if (source == form) return form;
+      if (source.startsWith('$form ')) {
+        final rest = source.substring(form.length).trimLeft();
+        return rest.isEmpty ? form : '$form $rest';
+      }
+    }
+  }
+  return source;
+}
 
 Map<String, String> parseTanzilVerses(String text) {
   final verses = <String, String>{};
@@ -359,7 +374,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   }
 
   String? _bismillahPrefix(String text) {
-    for (final form in _bismillahForms) {
+    for (final form in bismillahForms) {
       if (text == form) return form;
       if (text.startsWith('$form ')) return form;
     }
@@ -418,20 +433,19 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
         sectionChapter = chapter;
       }
 
-      var displayed = text;
-      if (chapter != 1 && chapter != 9 && verseNumber == 1) {
-        final prefix = _bismillahPrefix(text);
-        if (prefix != null) {
-          sections.add(Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(prefix,
-              textAlign: TextAlign.center,
-              textDirection: TextDirection.rtl,
-              style: TextStyle(fontFamily: 'Amiri', fontSize: _fontSize,
-                  height: 1.8, color: ink)),
-          ));
-          displayed = text.substring(prefix.length).trimLeft();
-        }
+      final shown = displayedScripture(chapter, verseNumber, text);
+      var displayed = shown;
+      if (shown != text) {
+        final prefix = _bismillahPrefix(text)!;
+        sections.add(Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(prefix,
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.rtl,
+            style: TextStyle(fontFamily: 'Amiri', fontSize: _fontSize,
+                height: 1.8, color: ink)),
+        ));
+        displayed = shown.substring(prefix.length).trimLeft();
       }
       if (displayed.isEmpty) continue;
       sectionSpans.add(TextSpan(text: '$displayed '));

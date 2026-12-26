@@ -16,8 +16,10 @@ places. The app therefore renders the unchanged Tanzil text without tajweed
 color rules. Surah headings, ayah markers, and theme colors are UI elements.
 
 `tool/build_mushaf.py` checks the page order and the 114 chapters/6236 unique
-ayah keys against the Tanzil copy. `test/mushaf_integrity_test.dart` checks the
-bundled assets at build time. The 604 page boundaries come from the supplied
+ayah keys against the Tanzil copy. `tool/verify_mushaf.py` compares every
+letter and tashkeel mark, including fatha, kasra, and damma, and GitHub Actions
+runs that check on each push. `test/mushaf_integrity_test.dart` repeats the
+same character comparison in the Flutter test suite. The 604 page boundaries come from the supplied
 export; 56 verses carry word page metadata for the preceding page, so the app
 flows complete verses within the exported page groups instead of promising
 exact 15-line printed Mushaf pagination.

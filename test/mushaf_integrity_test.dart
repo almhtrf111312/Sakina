@@ -105,5 +105,35 @@ void main() {
     }
     expect(((parsedPages[0] as List).first as List)[2], verses['1:1']);
     expect(((parsedPages[1] as List).first as List)[2], verses['2:1']);
+
+    const marks = {
+      'fatha': '\u064E',
+      'damma': '\u064F',
+      'kasra': '\u0650',
+      'shadda': '\u0651',
+      'sukun': '\u0652',
+    };
+    final sourceCorpus = StringBuffer();
+    final shownCorpus = StringBuffer();
+    for (final page in parsedPages) {
+      for (final entry in page as List<dynamic>) {
+        final ayah = entry as List<dynamic>;
+        final key = '${ayah[0]}:${ayah[1]}';
+        final source = verses[key]!;
+        final shown = displayedScripture(ayah[0] as int, ayah[1] as int, source);
+        expect(shown, source, reason: key);
+        for (var i = 0; i < source.length; i++) {
+          expect(shown.codeUnitAt(i), source.codeUnitAt(i),
+              reason: '$key character ${i + 1}');
+        }
+        sourceCorpus.write(source);
+        shownCorpus.write(shown);
+      }
+    }
+    for (final entry in marks.entries) {
+      expect(shownCorpus.toString().split(entry.value).length,
+          sourceCorpus.toString().split(entry.value).length,
+          reason: entry.key);
+    }
   });
 }
