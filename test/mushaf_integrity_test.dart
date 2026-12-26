@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sakina/features/mushaf/mushaf_screen.dart';
 
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -17,7 +18,7 @@ void main() {
     expect(second, same(first));
     final pages = first['pages'] as List<dynamic>;
     expect(pages.length, 604);
-    expect((pages.first as List).first, [1, 1]);
+    expect((pages.first as List).first.take(2), [1, 1]);
     expect([for (final page in pages) ...(page as List)].length, 6236);
   });
 
@@ -89,5 +90,20 @@ void main() {
     expect(verses.length, 6236);
     expect(indexKeys.first, '1:1');
     expect(indexKeys.last, '114:6');
+
+    final parsed = parseMushafSources([
+      await rootBundle.loadString('assets/data/mushaf_pages.json'),
+      parts.join(),
+    ]);
+    final parsedPages = parsed['pages'] as List<dynamic>;
+    for (final page in parsedPages) {
+      for (final entry in page as List<dynamic>) {
+        final ayah = entry as List<dynamic>;
+        expect(ayah.length, 3);
+        expect(ayah[2], verses['${ayah[0]}:${ayah[1]}']);
+      }
+    }
+    expect(((parsedPages[0] as List).first as List)[2], verses['1:1']);
+    expect(((parsedPages[1] as List).first as List)[2], verses['2:1']);
   });
 }

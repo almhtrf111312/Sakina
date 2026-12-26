@@ -21,3 +21,8 @@ bundled assets at build time. The 604 page boundaries come from the supplied
 export; 56 verses carry word page metadata for the preceding page, so the app
 flows complete verses within the exported page groups instead of promising
 exact 15-line printed Mushaf pagination.
+
+The Mushaf tab renders this Tanzil text with adjustable type size. Surah
+headings and ayah markers are interface elements. The opening Bismillah is
+shown on its own line only when it is the exact source prefix of the first
+ayah; the remaining letters stay unchanged.

@@ -1,18 +1,71 @@
 import 'dart:convert';
-
-import '../../core/widgets/bundled_pdf_page.dart';
-import '../../core/widgets/developer_contact.dart';
+import 'dart:io' show gzip;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/developer_contact.dart';
 import '../../data/settings/settings_repository.dart';
 import 'mushaf_fullscreen.dart';
 
+const _bismillahForms = [
+  'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+  'بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+];
+
+Map<String, String> parseTanzilVerses(String text) {
+  final verses = <String, String>{};
+  for (final line in const LineSplitter().convert(text)) {
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final first = line.indexOf('|');
+    final second = line.indexOf('|', first + 1);
+    if (first < 0 || second < 0) {
+      throw const FormatException('سطر مصحف غير صالح');
+    }
+    final key = '${line.substring(0, first)}:${line.substring(first + 1, second)}';
+    if (verses.containsKey(key)) {
+      throw FormatException('آية مكررة: $key');
+    }
+    final ayah = line.substring(second + 1);
+    if (ayah.isEmpty) {
+      throw FormatException('آية فارغة: $key');
+    }
+    verses[key] = ayah;
+  }
+  return verses;
+}
+
+Map<String, dynamic> parseMushafSources(List<String> sources) {
+  final index = jsonDecode(sources[0]) as Map<String, dynamic>;
+  final text = utf8.decode(gzip.decode(base64Decode(sources[1])));
+  final verses = parseTanzilVerses(text);
+  final pages = index['pages'] as List<dynamic>;
+  for (final page in pages) {
+    for (final entry in page as List<dynamic>) {
+      final ayah = entry as List<dynamic>;
+      final key = '${ayah[0]}:${ayah[1]}';
+      final source = verses[key];
+      if (source == null) {
+        throw FormatException('آية ناقصة: $key');
+      }
+      ayah.add(source);
+    }
+  }
+  if (verses.length != 6236) {
+    throw FormatException('عدد الآيات ${verses.length}');
+  }
+  return index;
+}
+
 final mushafDataProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final index = await rootBundle.loadString('assets/data/mushaf_pages.json');
-  return jsonDecode(index) as Map<String, dynamic>;
+  final parts = await Future.wait([
+    for (var i = 0; i < 16; i++)
+      rootBundle.loadString(
+          'assets/data/mushaf/part_${i.toString().padLeft(2, '0')}.txt'),
+  ]);
+  return parseMushafSources([index, parts.join()]);
 });
 
 class MushafScreen extends ConsumerStatefulWidget {
@@ -24,8 +77,13 @@ class MushafScreen extends ConsumerStatefulWidget {
 
 class _MushafScreenState extends ConsumerState<MushafScreen> {
   bool _fullScreen = true;
-  bool _showFullscreenHint = false;
   late final StateController<bool> _fullscreenState;
+  late final PageController _controller;
+  late final Future<Map<String, dynamic>> _data;
+  int _page = 1;
+  int? _indexedSurah;
+  List<int> _bookmarks = [];
+  double _fontSize = 26;
 
   Future<void> _setSystemBars(bool fullscreen) async {
     try {
@@ -38,43 +96,36 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     }
   }
 
-  void _toggleFullscreen() {
-    setState(() {
-      _fullScreen = !_fullScreen;
-      _showFullscreenHint = false;
-    });
-    _fullscreenState.state = _fullScreen;
-    _setSystemBars(_fullScreen);
+  void _setFullscreen(bool fullscreen) {
+    setState(() => _fullScreen = fullscreen);
+    _fullscreenState.state = fullscreen;
+    _setSystemBars(fullscreen);
   }
-
-  late final PageController _controller;
-  late final Future<Map<String, dynamic>> _data;
-  int _page = 1;
-  int? _indexedSurah;
-  List<int> _bookmarks = [];
 
   @override
   void initState() {
     super.initState();
     _fullscreenState = ref.read(mushafFullscreenProvider.notifier);
     final prefs = ref.read(sharedPreferencesProvider);
-    final visits = prefs.getInt('mushaf_fullscreen_hint_visits') ?? 0;
-    _showFullscreenHint = visits < 2;
-    if (_showFullscreenHint) prefs.setInt('mushaf_fullscreen_hint_visits', visits + 1);
+    _page = (prefs.getInt('mushaf_last_page') ?? 1).clamp(1, 604);
+    final stored = prefs.getStringList('mushaf_bookmarks');
+    final legacy = prefs.getInt('mushaf_bookmark');
+    _bookmarks = stored == null
+        ? [if (legacy != null) legacy.clamp(1, 604)]
+        : stored
+            .map(int.tryParse)
+            .whereType<int>()
+            .where((page) => page >= 1 && page <= 604)
+            .toSet()
+            .toList();
+    _fontSize = (prefs.getDouble('mushaf_font_size') ?? 26).clamp(18, 42);
+    _controller = PageController(initialPage: _page - 1, keepPage: false);
+    _data = ref.read(mushafDataProvider.future);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _fullscreenState.state = _fullScreen;
       _setSystemBars(_fullScreen);
     });
-    _page = (prefs.getInt('mushaf_last_page') ?? 2).clamp(2, 604);
-    final stored = prefs.getStringList('mushaf_bookmarks');
-    final legacy = prefs.getInt('mushaf_bookmark');
-    _bookmarks = stored == null
-        ? [if (legacy != null) legacy.clamp(1, 604)]
-        : stored.map(int.tryParse).whereType<int>()
-            .where((page) => page >= 1 && page <= 604).toSet().toList();
-    _controller = PageController(initialPage: _page - 1, keepPage: false);
-    _data = ref.read(mushafDataProvider.future);
   }
 
   @override
@@ -101,6 +152,11 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       _indexedSurah = null;
     });
     ref.read(sharedPreferencesProvider).setInt('mushaf_last_page', page);
+  }
+
+  void _resizeText(double delta) {
+    setState(() => _fontSize = (_fontSize + delta).clamp(18, 42));
+    ref.read(sharedPreferencesProvider).setDouble('mushaf_font_size', _fontSize);
   }
 
   String _digits(int n) => n.toString().replaceAllMapped(
@@ -173,7 +229,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       ),
     );
     if (mounted && destination != null) {
-      _goTo(destination.$1.clamp(2, 604));
+      _goTo(destination.$1.clamp(1, 604));
       _indexedSurah = destination.$2;
     }
   }
@@ -181,11 +237,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   Future<void> _reportPage(List<dynamic> pages, List<dynamic> surahs) async {
     final visibleIndex = _controller.hasClients ? _controller.page?.round() : null;
     final page = ((visibleIndex ?? _page - 1) + 1).clamp(1, pages.length);
-    if (page == 1) return;
-    final verses = [
-      if (page == 2) ...(pages[0] as List<dynamic>),
-      ...(pages[page - 1] as List<dynamic>),
-    ];
+    final verses = pages[page - 1] as List<dynamic>;
     final chapters = verses.map((verse) => (verse as List<dynamic>)[0] as int).toSet();
     final names = chapters.map((chapter) => _surahName(surahs, chapter)).toList();
     if (names.isEmpty) return;
@@ -306,6 +358,165 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     ));
   }
 
+  String? _bismillahPrefix(String text) {
+    for (final form in _bismillahForms) {
+      if (text == form) return form;
+      if (text.startsWith('$form ')) return form;
+    }
+    return null;
+  }
+
+  Widget _pageView(int number, List<dynamic> verses, List<dynamic> surahs) {
+    final scheme = Theme.of(context).colorScheme;
+    final accent = scheme.primary;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final paper = isDark ? scheme.surface : const Color(0xFFFFF9EC);
+    final ink = isDark ? scheme.onSurface : const Color(0xFF201A13);
+    final sections = <Widget>[];
+    int? sectionChapter;
+    var sectionSpans = <TextSpan>[];
+
+    void flush() {
+      if (sectionSpans.isEmpty) return;
+      sections.add(RichText(
+        textDirection: TextDirection.rtl,
+        textAlign: TextAlign.justify,
+        text: TextSpan(
+          style: TextStyle(
+            fontFamily: 'Amiri',
+            fontSize: _fontSize,
+            color: ink,
+            height: 1.9,
+          ),
+          children: sectionSpans,
+        ),
+      ));
+      sectionSpans = [];
+    }
+
+    for (final entry in verses) {
+      final ayah = entry as List<dynamic>;
+      final chapter = ayah[0] as int;
+      final verseNumber = ayah[1] as int;
+      final text = ayah[2] as String;
+      if (chapter != sectionChapter) {
+        flush();
+        sections.add(Container(
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          decoration: BoxDecoration(
+            color: accent.withOpacity(.11),
+            border: Border.symmetric(horizontal: BorderSide(
+                color: accent.withOpacity(.5))),
+          ),
+          child: Text('سورة ${_surahName(surahs, chapter)}',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontFamily: 'Amiri', fontSize: 22,
+                color: ink, fontWeight: FontWeight.bold)),
+        ));
+        sectionChapter = chapter;
+      }
+
+      var displayed = text;
+      if (chapter != 1 && chapter != 9 && verseNumber == 1) {
+        final prefix = _bismillahPrefix(text);
+        if (prefix != null) {
+          sections.add(Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(prefix,
+              textAlign: TextAlign.center,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(fontFamily: 'Amiri', fontSize: _fontSize,
+                  height: 1.8, color: ink)),
+          ));
+          displayed = text.substring(prefix.length).trimLeft();
+        }
+      }
+      if (displayed.isEmpty) continue;
+      sectionSpans.add(TextSpan(text: '$displayed '));
+      sectionSpans.add(TextSpan(
+        text: '﴿${_digits(verseNumber)}﴾  ',
+        style: TextStyle(color: accent, fontWeight: FontWeight.bold),
+      ));
+    }
+    flush();
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _setFullscreen(!_fullScreen),
+      child: ColoredBox(
+        color: paper,
+        child: SingleChildScrollView(
+          key: PageStorageKey('mushaf-$number'),
+          padding: EdgeInsets.fromLTRB(16, _fullScreen ? 18 : 10, 16, 88),
+          child: Column(children: sections),
+        ),
+      ),
+    );
+  }
+
+  Widget _toolsBar(List<dynamic>? pages, List<dynamic>? surahs) {
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+          child: Row(
+            children: [
+              IconButton(
+                tooltip: 'إخفاء الأدوات',
+                icon: const Icon(Icons.fullscreen),
+                onPressed: () => _setFullscreen(true),
+              ),
+              Expanded(
+                child: TextButton(
+                  onPressed: pages == null ? null : _choosePage,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('${_digits(_page)} / ٦٠٤'),
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: 'تصغير الخط',
+                icon: const Icon(Icons.text_decrease),
+                onPressed: pages == null || _fontSize <= 18
+                    ? null
+                    : () => _resizeText(-2),
+              ),
+              IconButton(
+                tooltip: 'تكبير الخط',
+                icon: const Icon(Icons.text_increase),
+                onPressed: pages == null || _fontSize >= 42
+                    ? null
+                    : () => _resizeText(2),
+              ),
+              IconButton(
+                tooltip: 'الفهرس',
+                icon: const Icon(Icons.list_alt_rounded),
+                onPressed: surahs == null ? null : () => _showIndex(surahs),
+              ),
+              IconButton(
+                tooltip: 'علامات القراءة',
+                icon: const Icon(Icons.bookmark_add_outlined),
+                onPressed: pages == null ? null : _showBookmarks,
+              ),
+              IconButton(
+                tooltip: 'الإبلاغ عن ملاحظة في المصحف',
+                icon: const Icon(Icons.error_outline),
+                onPressed: pages == null || surahs == null
+                    ? null
+                    : () => _reportPage(pages, surahs),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Map<String, dynamic>>(
@@ -317,80 +528,50 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
         return PopScope(
           canPop: !_fullScreen,
           onPopInvokedWithResult: (didPop, _) {
-            if (!didPop && _fullScreen) _toggleFullscreen();
+            if (!didPop && _fullScreen) _setFullscreen(false);
           },
           child: Scaffold(
-          appBar: _fullScreen ? null : AppBar(
-            automaticallyImplyLeading: false,
-            titleSpacing: 4,
-            title: Row(
+            body: Column(
               children: [
-                Expanded(child: TextButton(
-                  onPressed: pages == null ? null : _choosePage,
-                  child: FittedBox(fit: BoxFit.scaleDown,
-                    child: Text('${_digits(_page)} / ٦٠٤')),
-                )),
-                IconButton(
-                  tooltip: 'الإبلاغ عن ملاحظة في المصحف',
-                  color: Colors.amber.shade800,
-                  icon: const Icon(Icons.error_outline),
-                  onPressed: pages == null || surahs == null || _page == 1 ? null
-                      : () => _reportPage(pages, surahs),
+                if (!_fullScreen) _toolsBar(pages, surahs),
+                Expanded(
+                  child: pages == null || surahs == null
+                      ? Center(child: snapshot.hasError
+                          ? const Text('تعذر فتح المصحف المحلي')
+                          : const CircularProgressIndicator())
+                      : Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            PageView.builder(
+                              controller: _controller,
+                              itemCount: 604,
+                              onPageChanged: (index) => _rememberPage(index + 1),
+                              itemBuilder: (_, index) => _pageView(
+                                index + 1,
+                                pages[index] as List<dynamic>,
+                                surahs,
+                              ),
+                            ),
+                            if (_fullScreen)
+                              Positioned(
+                                left: 16,
+                                right: 16,
+                                bottom: 16,
+                                child: SafeArea(
+                                  child: Center(
+                                    child: FilledButton.tonalIcon(
+                                      onPressed: () => _setFullscreen(false),
+                                      icon: const Icon(Icons.tune),
+                                      label: const Text('إظهار الأدوات'),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                 ),
-                IconButton(tooltip: 'الفهرس', icon: const Icon(Icons.list_alt_rounded),
-                  onPressed: surahs == null ? null : () => _showIndex(surahs)),
-                IconButton(tooltip: 'علامات القراءة', icon: const Icon(Icons.bookmark_add_outlined),
-                  onPressed: pages == null ? null : _showBookmarks),
               ],
             ),
-          ),
-          body: Column(
-            children: [
-              if (!_fullScreen && pages != null && surahs != null && _page > 1)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  child: Text(
-                    [
-                      if (_page == 2) ...(pages[0] as List<dynamic>),
-                      if (_page > 1) ...(pages[_page - 1] as List<dynamic>),
-                    ].map((verse) => (verse as List<dynamic>)[0] as int)
-                        .toSet()
-                        .map((chapter) => _surahName(surahs, chapter))
-                        .join(' • '),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              Expanded(child: pages == null || surahs == null
-              ? Center(child: snapshot.hasError
-                  ? const Text('تعذر فتح المصحف المحلي')
-                  : const CircularProgressIndicator())
-              : Stack(
-                fit: StackFit.expand,
-                children: [
-                  PageView.builder(
-                  controller: _controller,
-                  itemCount: 604,
-                  onPageChanged: (index) => _rememberPage(index + 1),
-                  itemBuilder: (_, index) =>
-                      BundledPdfPage(
-                        book: 'mushaf', page: index + 1,
-                        onTap: _toggleFullscreen,
-                      ),
-                  ),
-                  if (_showFullscreenHint)
-                    const Positioned(
-                      left: 12, right: 12, bottom: 18,
-                      child: IgnorePointer(
-                        child: Center(
-                          child: Chip(label: Text('انقر مرة لإظهار الأدوات أو إخفائها')),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              ),
-            ],
-          ),
           ),
         );
       },
