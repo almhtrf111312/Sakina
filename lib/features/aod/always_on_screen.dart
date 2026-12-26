@@ -280,12 +280,12 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(t,
             style: const TextStyle(
-                fontFamily: 'Cairo', fontWeight: FontWeight.bold, fontSize: 15)),
+                fontFamily: 'sans-serif', fontWeight: FontWeight.bold, fontSize: 15)),
       );
 
   Widget _hint(String t) => Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: Text(t, style: const TextStyle(fontFamily: 'Cairo', fontSize: 11)),
+        child: Text(t, style: const TextStyle(fontFamily: 'sans-serif', fontSize: 11)),
       );
 
   Widget _choices<T>({
@@ -301,7 +301,7 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
           for (final (option, label) in items)
             DropdownMenuItem<T>(
               value: option,
-              child: Text(label, style: const TextStyle(fontFamily: 'Cairo')),
+              child: Text(label, style: const TextStyle(fontFamily: 'sans-serif')),
             ),
         ],
         onChanged: (option) {
@@ -320,13 +320,13 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
         good ? Icons.check_circle : Icons.error_outline,
         color: good ? Colors.green : Colors.orange,
       ),
-      title: Text(title, style: const TextStyle(fontFamily: 'Cairo', fontSize: 14)),
-      subtitle: Text(hint, style: const TextStyle(fontFamily: 'Cairo', fontSize: 11)),
+      title: Text(title, style: const TextStyle(fontFamily: 'sans-serif', fontSize: 14)),
+      subtitle: Text(hint, style: const TextStyle(fontFamily: 'sans-serif', fontSize: 11)),
       trailing: good
           ? null
           : TextButton(
               onPressed: () => AlarmBridge.openSetting(method),
-              child: const Text('تفعيل', style: TextStyle(fontFamily: 'Cairo')),
+              child: const Text('تفعيل', style: TextStyle(fontFamily: 'sans-serif')),
             ),
     );
   }
@@ -410,7 +410,7 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.bedtime_outlined, size: 18),
                 label: Text('من ${_hm(cfg.scheduleFromMin)}',
-                    style: const TextStyle(fontFamily: 'Cairo')),
+                    style: const TextStyle(fontFamily: 'sans-serif')),
                 onPressed: () => _pickTime(cfg.scheduleFromMin,
                     (m) => n.update((c) => c.copyWith(scheduleFromMin: m))),
               ),
@@ -420,7 +420,7 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.wb_sunny_outlined, size: 18),
                 label: Text('إلى ${_hm(cfg.scheduleToMin)}',
-                    style: const TextStyle(fontFamily: 'Cairo')),
+                    style: const TextStyle(fontFamily: 'sans-serif')),
                 onPressed: () => _pickTime(cfg.scheduleToMin,
                     (m) => n.update((c) => c.copyWith(scheduleToMin: m))),
               ),
@@ -490,7 +490,7 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
                 label,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Cairo',
+                  fontFamily: 'sans-serif',
                   fontSize: 11,
                   fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                   color: selected ? primary : null,
@@ -628,7 +628,7 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الشاشة الدائمة', style: TextStyle(fontFamily: 'Cairo')),
+        title: const Text('الشاشة الدائمة', style: TextStyle(fontFamily: 'sans-serif')),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -639,7 +639,7 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('تفعيل الشاشة الدائمة',
-                    style: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontWeight: FontWeight.bold)),
                 value: cfg.enabled,
                 activeColor: primary,
                 onChanged: (v) async {
@@ -764,14 +764,14 @@ class _AlwaysOnScreenState extends ConsumerState<AlwaysOnScreen>
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   leading: const Icon(Icons.phone_android),
-                  title: const Text('أذونات شاومي', style: TextStyle(fontFamily: 'Cairo', fontSize: 14)),
+                  title: const Text('أذونات شاومي', style: TextStyle(fontFamily: 'sans-serif', fontSize: 14)),
                   subtitle: const Text(
                     'فعّل: "العرض على شاشة القفل" و"النوافذ المنبثقة أثناء التشغيل في الخلفية" و"التشغيل التلقائي".',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 11),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 11),
                   ),
                   trailing: TextButton(
                     onPressed: () => AlarmBridge.openSetting('openMiuiPermissions'),
-                    child: const Text('فتح', style: TextStyle(fontFamily: 'Cairo')),
+                    child: const Text('فتح', style: TextStyle(fontFamily: 'sans-serif')),
                   ),
                 ),
           ]),

@@ -37,7 +37,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               Text(
                 'نوع تنبيه صلاة ${prayerArabic(prayerKey)}',
                 style: TextStyle(
-                  fontFamily: 'Cairo',
+                  fontFamily: 'sans-serif',
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: isDark
@@ -60,7 +60,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                   title: Text(
                     notificationModeName(mode),
                     style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 15,
                       fontWeight:
                           isSelected ? FontWeight.bold : FontWeight.normal,
@@ -106,7 +106,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
             children: [
               SwitchListTile(
                 title: const Text('إظهار الصلاة القادمة في شريط الإشعارات',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 value: settings.persistentNotification,
                 activeColor: primary,
                 onChanged: (v) => notifier.update(
@@ -127,13 +127,13 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                 title: const Text(
                   'فحص أذونات الأذان والعمل في الخلفية',
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 15,
                       fontWeight: FontWeight.bold),
                 ),
                 subtitle: const Text(
                   'التأكد من دقة المنبه وعدم إيقاف النظام للأذان',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                 onTap: () {
@@ -156,7 +156,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                   child: Text(
                     'نوع التنبيه لكل صلاة:',
                     style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: isDark
@@ -185,7 +185,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                   title: Text(
                     prayerArabic(pKey),
                     style: const TextStyle(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         fontSize: 14,
                         fontWeight: FontWeight.w600),
                   ),
@@ -201,7 +201,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                     child: Text(
                       notificationModeName(currentMode),
                       style: TextStyle(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         fontSize: 12,
                         color: currentMode == NotificationMode.off
                             ? (isDark
@@ -221,11 +221,11 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Adhan sound selection
               ListTile(
                 title: const Text('مقطع التكبير',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   adhanSoundName(settings.selectedAdhanSound),
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       color: primary,
                       fontWeight: FontWeight.w600),
@@ -246,9 +246,9 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
 
               ListTile(
                 title: const Text('المقطع القصير للفجر',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(adhanSoundName(settings.selectedFajrSound),
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 13,
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 13,
                         color: primary, fontWeight: FontWeight.w600)),
                 trailing: const Icon(Icons.music_note, size: 20),
                 onTap: () async {
@@ -290,10 +290,10 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                       children: [
                         const Text('مستوى صوت الأذان',
                             style: TextStyle(
-                                fontFamily: 'Cairo', fontSize: 15)),
+                                fontFamily: 'sans-serif', fontSize: 15)),
                         Text('${(settings.adhanVolume * 100).toInt()}%',
                             style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: primary)),
@@ -318,10 +318,10 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Gradual volume option
               SwitchListTile(
                 title: const Text('تصاعد صوت الأذان تدريجياً',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'يبدأ الصوت منخفضاً ثم يرتفع برفق لمنع الإفزاع',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.gradualVolume,
                 activeColor: primary,
@@ -333,13 +333,13 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Pre-adhan reminder
               ListTile(
                 title: const Text('تنبيه ما قبل الأذان',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   settings.preAdhanReminderMinutes == 0
                       ? 'معطل'
                       : 'قبل الأذان بـ ${settings.preAdhanReminderMinutes} دقائق',
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 12,
                       color: isDark
                           ? AppColors.nightTextSecondary
@@ -357,7 +357,7 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
                       child: Text(
                         mins == 0 ? 'معطل' : '$mins دقائق',
                         style: const TextStyle(
-                            fontFamily: 'Cairo', fontSize: 13),
+                            fontFamily: 'sans-serif', fontSize: 13),
                       ),
                     );
                   }).toList(),
@@ -407,10 +407,10 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Iqama reminder
               SwitchListTile(
                 title: const Text('تذكير موعد الإقامة',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'تنبيه لطيف بعد الأذان بحوالي ١٥ دقيقة',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.iqamaReminder,
                 activeColor: primary,
@@ -422,9 +422,9 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Morning & Evening Azkar reminders
               SwitchListTile(
                 title: const Text('تذكير أذكار الصباح',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text('بعد طلوع الفجر والشروق',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 12)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 12)),
                 value: settings.morningAzkarReminder,
                 activeColor: primary,
                 onChanged: (v) => notifier
@@ -434,9 +434,9 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
 
               SwitchListTile(
                 title: const Text('تذكير أذكار المساء',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text('بعد صلاة العصر وحتى الغروب',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 12)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 12)),
                 value: settings.eveningAzkarReminder,
                 activeColor: primary,
                 onChanged: (v) => notifier
@@ -447,10 +447,10 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Friday reminders
               SwitchListTile(
                 title: const Text('تذكيرات يوم الجمعة المباركة',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'الصلاة على النبي ﷺ وقراءة سورة الكهف وساعة الإجابة',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.fridayReminder,
                 activeColor: primary,
@@ -462,10 +462,10 @@ class _NotificationsSettingsPageState extends ConsumerState<NotificationsSetting
               // Fasting reminders
               SwitchListTile(
                 title: const Text('تذكير صيام التطوع',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'صيام الإثنين والخميس والأيام البيض (١٣، ١٤، ١٥)',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.fastingReminder,
                 activeColor: primary,

@@ -83,7 +83,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             Text(
                               hijriDate,
                               style: theme.textTheme.titleMedium?.copyWith(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontWeight: FontWeight.bold,
                                 color: isDark
                                     ? AppColors.nightSecondary
@@ -94,7 +94,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             Text(
                               gregorianDate,
                               style: theme.textTheme.titleMedium?.copyWith(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontWeight: FontWeight.w600,
                                 color: isDark
                                     ? AppColors.nightTextSecondary
@@ -150,7 +150,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: theme.textTheme.bodyMedium?.copyWith(
-                                      fontFamily: 'Cairo',
+                                      fontFamily: 'sans-serif',
                                       fontWeight: FontWeight.w600,
                                       color: isDark
                                           ? AppColors.nightTextPrimary
@@ -210,7 +210,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Text(
                         'مواقيت الصلاة اليوم',
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           fontWeight: FontWeight.bold,
                           color: isDark
                               ? AppColors.nightTextPrimary
@@ -220,7 +220,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Text(
                         'التنبيهات',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           color: isDark
                               ? AppColors.nightTextSecondary
                               : AppColors.dayTextSecondary,
@@ -335,7 +335,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 Text(
                                   'الشاشة الدائمة',
                                   style: TextStyle(
-                                    fontFamily: 'Cairo',
+                                    fontFamily: 'sans-serif',
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                     color: isDark
@@ -347,7 +347,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 Text(
                                   'الساعة والتاريخ والصلاة القادمة عند قفل الجهاز',
                                   style: TextStyle(
-                                    fontFamily: 'Cairo',
+                                    fontFamily: 'sans-serif',
                                     fontSize: 12,
                                     color: isDark
                                         ? AppColors.nightTextSecondary
@@ -416,7 +416,7 @@ class _CitySelectorSheet extends ConsumerWidget {
             'تحديد الموقع والمدينة',
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               fontWeight: FontWeight.bold,
               color: isDark
                   ? AppColors.nightTextPrimary
@@ -440,13 +440,13 @@ class _CitySelectorSheet extends ConsumerWidget {
             title: const Text(
               'تحديد الموقع التلقائي (GPS)',
               style: TextStyle(
-                fontFamily: 'Cairo',
+                fontFamily: 'sans-serif',
                 fontWeight: FontWeight.bold,
               ),
             ),
             subtitle: const Text(
               'تحديث المواقيت تلقائياً عند تغيير المكان',
-              style: TextStyle(fontFamily: 'Cairo', fontSize: 11),
+              style: TextStyle(fontFamily: 'sans-serif', fontSize: 11),
             ),
             onTap: () async {
               Navigator.pop(context);
@@ -472,13 +472,13 @@ class _CitySelectorSheet extends ConsumerWidget {
             title: const Text(
               'كل دول العالم ومحافظاتها',
               style: TextStyle(
-                fontFamily: 'Cairo',
+                fontFamily: 'sans-serif',
                 fontWeight: FontWeight.bold,
               ),
             ),
             subtitle: const Text(
               'اختر الدولة ثم المحافظة أو الولاية',
-              style: TextStyle(fontFamily: 'Cairo', fontSize: 11),
+              style: TextStyle(fontFamily: 'sans-serif', fontSize: 11),
             ),
             onTap: () {
               final nav = Navigator.of(context);
@@ -493,7 +493,7 @@ class _CitySelectorSheet extends ConsumerWidget {
           Text(
             'أو اختر من المدن الشائعة:',
             style: theme.textTheme.bodySmall?.copyWith(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               color: isDark
                   ? AppColors.nightTextSecondary
                   : AppColors.dayTextSecondary,
@@ -522,7 +522,7 @@ class _CitySelectorSheet extends ConsumerWidget {
                   title: Text(
                     city.cityName,
                     style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontWeight:
                           isSelected ? FontWeight.bold : FontWeight.normal,
                       color: isSelected
@@ -534,7 +534,7 @@ class _CitySelectorSheet extends ConsumerWidget {
                   ),
                   subtitle: Text(
                     city.countryName,
-                    style: const TextStyle(fontFamily: 'Cairo', fontSize: 11),
+                    style: const TextStyle(fontFamily: 'sans-serif', fontSize: 11),
                   ),
                   trailing: isSelected
                       ? Icon(Icons.check_circle_rounded,

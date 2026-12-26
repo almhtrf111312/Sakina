@@ -66,7 +66,7 @@ abstract final class AppConstants {
 
   // Assets Paths
   static const String fontAmiri = 'Amiri';
-  static const String fontCairo = 'Cairo';
+  static const String fontUi = 'sans-serif';
   static const String azkarJsonPath = 'assets/data/azkar.json';
   static const String defaultAdhanSoundPath = 'assets/audio/adhan_makkah.mp3';
 

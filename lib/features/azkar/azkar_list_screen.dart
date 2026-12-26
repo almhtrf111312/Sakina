@@ -48,7 +48,7 @@ class AzkarListScreen extends ConsumerWidget {
         title: Text(
           title,
           style: const TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -71,7 +71,7 @@ class AzkarListScreen extends ConsumerWidget {
         error: (err, stack) => Center(
           child: Text(
             'حدث خطأ أثناء تحميل الأذكار: $err',
-            style: const TextStyle(fontFamily: AppConstants.fontCairo),
+            style: const TextStyle(fontFamily: AppConstants.fontUi),
           ),
         ),
         data: (azkar) {
@@ -94,7 +94,7 @@ class AzkarListScreen extends ConsumerWidget {
                         ? 'لم تقم بإضافة أي أذكار للمفضلة بعد'
                         : 'لا توجد أذكار في هذا القسم',
                     style: TextStyle(
-                      fontFamily: AppConstants.fontCairo,
+                      fontFamily: AppConstants.fontUi,
                       fontSize: 16,
                       color: theme.textTheme.bodyMedium?.color?.withOpacity(0.6),
                     ),
@@ -150,7 +150,7 @@ class AzkarListScreen extends ConsumerWidget {
                         Text(
                           'الإنجاز اليومي',
                           style: TextStyle(
-                            fontFamily: AppConstants.fontCairo,
+                            fontFamily: AppConstants.fontUi,
                             fontWeight: FontWeight.w600,
                             color: theme.textTheme.bodyMedium?.color?.withOpacity(0.8),
                           ),
@@ -158,7 +158,7 @@ class AzkarListScreen extends ConsumerWidget {
                         Text(
                           '$completedCount من $totalCount',
                           style: TextStyle(
-                            fontFamily: AppConstants.fontCairo,
+                            fontFamily: AppConstants.fontUi,
                             fontWeight: FontWeight.bold,
                             color: overallProgress >= 1.0
                                 ? AppColors.success
@@ -274,7 +274,7 @@ class AzkarListScreen extends ConsumerWidget {
                     child: Text(
                       'الذِّكْر ${index + 1}',
                       style: TextStyle(
-                        fontFamily: AppConstants.fontCairo,
+                        fontFamily: AppConstants.fontUi,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: isDone
@@ -307,7 +307,7 @@ class AzkarListScreen extends ConsumerWidget {
                         child: Text(
                           'التكرار: ${zikr.count}',
                           style: TextStyle(
-                            fontFamily: AppConstants.fontCairo,
+                            fontFamily: AppConstants.fontUi,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
@@ -367,7 +367,7 @@ class AzkarListScreen extends ConsumerWidget {
                             isDone ? 'مكتمل' : '${zikr.currentCount} من ${zikr.count}',
                             textDirection: TextDirection.rtl,
                             style: TextStyle(
-                              fontFamily: AppConstants.fontCairo,
+                              fontFamily: AppConstants.fontUi,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color: isDone ? AppColors.success : Colors.white,
@@ -385,7 +385,7 @@ class AzkarListScreen extends ConsumerWidget {
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.right,
                         style: TextStyle(
-                          fontFamily: AppConstants.fontCairo,
+                          fontFamily: AppConstants.fontUi,
                           fontSize: 12,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -409,16 +409,16 @@ class AzkarListScreen extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         title: const Text(
           'إعادة ضبط العدادات',
-          style: TextStyle(fontFamily: AppConstants.fontCairo, fontWeight: FontWeight.bold),
+          style: TextStyle(fontFamily: AppConstants.fontUi, fontWeight: FontWeight.bold),
         ),
         content: const Text(
           'هل تريد إعادة تصفير عدادات جميع الأذكار في هذا القسم؟',
-          style: TextStyle(fontFamily: AppConstants.fontCairo),
+          style: TextStyle(fontFamily: AppConstants.fontUi),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء', style: TextStyle(fontFamily: AppConstants.fontCairo)),
+            child: const Text('إلغاء', style: TextStyle(fontFamily: AppConstants.fontUi)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -426,7 +426,7 @@ class AzkarListScreen extends ConsumerWidget {
               ref.read(azkarListProvider(_listId).notifier).resetAll();
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('إعادة ضبط', style: TextStyle(fontFamily: AppConstants.fontCairo, color: Colors.white)),
+            child: const Text('إعادة ضبط', style: TextStyle(fontFamily: AppConstants.fontUi, color: Colors.white)),
           ),
         ],
       ),

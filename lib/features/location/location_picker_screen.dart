@@ -112,7 +112,7 @@ class _LocationPickerScreenState extends ConsumerState<LocationPickerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(title, style: const TextStyle(fontFamily: 'Cairo')),
+        title: Text(title, style: const TextStyle(fontFamily: 'sans-serif')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -174,7 +174,7 @@ class _LocationPickerScreenState extends ConsumerState<LocationPickerScreen> {
                 _searching
                     ? 'جارٍ البحث عن المدن والقرى...'
                     : 'مدن وقرى ومحافظات مطابقة',
-                style: const TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                style: const TextStyle(fontFamily: 'sans-serif', fontSize: 12),
               ),
             );
           }
@@ -183,22 +183,22 @@ class _LocationPickerScreenState extends ConsumerState<LocationPickerScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Text(
                 _searching ? '' : 'لا توجد نتائج (يلزم اتصال بالإنترنت للبحث)',
-                style: const TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                style: const TextStyle(fontFamily: 'sans-serif', fontSize: 12),
               ),
             );
           }
           final p = _places[i - 1];
           return ListTile(
             leading: const Icon(Icons.location_city_outlined),
-            title: Text(p.name, style: const TextStyle(fontFamily: 'Cairo')),
+            title: Text(p.name, style: const TextStyle(fontFamily: 'sans-serif')),
             subtitle: Text(p.subtitle,
-                style: const TextStyle(fontFamily: 'Cairo', fontSize: 11)),
+                style: const TextStyle(fontFamily: 'sans-serif', fontSize: 11)),
             onTap: () => _choosePlace(p),
           );
         }
         final c = items[i - extra];
         return ListTile(
-          title: Text(c.name, style: const TextStyle(fontFamily: 'Cairo')),
+          title: Text(c.name, style: const TextStyle(fontFamily: 'sans-serif')),
           subtitle: c.nameAr.isNotEmpty
               ? Text(c.nameEn, style: const TextStyle(fontSize: 11))
               : null,
@@ -227,14 +227,14 @@ class _LocationPickerScreenState extends ConsumerState<LocationPickerScreen> {
             leading: Icon(Icons.star_rounded, color: AppColors.nightPrimary),
             title: Text(
               c.capital.isNotEmpty ? 'العاصمة: ${c.capital}' : 'مركز ${c.name}',
-              style: const TextStyle(fontFamily: 'Cairo'),
+              style: const TextStyle(fontFamily: 'sans-serif'),
             ),
             onTap: () => _choose(c),
           ),
         for (final r in items)
           ListTile(
             leading: const Icon(Icons.location_on_outlined),
-            title: Text(r.name, style: const TextStyle(fontFamily: 'Cairo')),
+            title: Text(r.name, style: const TextStyle(fontFamily: 'sans-serif')),
             subtitle: r.nameAr.isNotEmpty
                 ? Text(r.nameEn, style: const TextStyle(fontSize: 11))
                 : null,

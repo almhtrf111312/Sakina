@@ -214,7 +214,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
           title: Text(
             'فحص وضبط الأذونات',
             style: TextStyle(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: isDark
@@ -256,7 +256,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                   Text(
                     'أذونات التشغيل والتنبيه',
                     style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: isDark
@@ -329,7 +329,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                       ? 'جميع الأذونات الأساسية مكتملة'
                       : 'راجع حالة الأذونات الأساسية',
                   style: TextStyle(
-                    fontFamily: 'Cairo',
+                    fontFamily: 'sans-serif',
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: isDark
@@ -343,7 +343,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                       ? 'أذونات التشغيل الأساسية مفعّلة.'
                       : 'فعّل الأذونات المطلوبة من القائمة أدناه.',
                   style: TextStyle(
-                    fontFamily: 'Cairo',
+                    fontFamily: 'sans-serif',
                     fontSize: 12,
                     color: isDark
                         ? AppColors.nightTextSecondary
@@ -356,7 +356,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
           Text(
             '$_grantedCount/${_permissions.length}',
             style: TextStyle(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               fontSize: 16,
               fontWeight: FontWeight.bold,
               color: allGood ? AppColors.success : AppColors.error,
@@ -426,7 +426,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                             child: Text(
                               p.titleAr,
                               style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: isDark
@@ -447,7 +447,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                               child: const Text(
                                 'مهم',
                                 style: TextStyle(
-                                  fontFamily: 'Cairo',
+                                  fontFamily: 'sans-serif',
                                   fontSize: 10,
                                   color: AppColors.error,
                                   fontWeight: FontWeight.bold,
@@ -460,7 +460,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                       Text(
                         p.descriptionAr,
                         style: TextStyle(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           fontSize: 12,
                           color: isDark
                               ? AppColors.nightTextSecondary
@@ -493,7 +493,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                     child: Text(
                       status == null ? 'غير مؤكّد' : 'يحتاج تفعيل',
                       style: TextStyle(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -503,7 +503,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                   Text(
                     'مفعّل ✔',
                     style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: AppColors.success,
@@ -530,7 +530,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
         title: Text(
           'تعليمات الشركات المصنعة لمنع إيقاف الأذان',
           style: TextStyle(
-            fontFamily: 'Cairo',
+            fontFamily: 'sans-serif',
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: isDark
@@ -541,7 +541,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
         subtitle: Text(
           'شاومي، سامسونج، هواوي، أوبو / ريلمي',
           style: TextStyle(
-            fontFamily: 'Cairo',
+            fontFamily: 'sans-serif',
             fontSize: 11,
             color: isDark
                 ? AppColors.nightTextSecondary
@@ -598,7 +598,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
                     icon: const Icon(Icons.open_in_new, size: 16),
                     label: const Text(
                       'فتح إعدادات النظام للتطبيق',
-                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13),
+                      style: TextStyle(fontFamily: 'sans-serif', fontSize: 13),
                     ),
                     onPressed: () => openAppSettings(),
                   ),
@@ -627,7 +627,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
             Text(
               brand,
               style: TextStyle(
-                fontFamily: 'Cairo',
+                fontFamily: 'sans-serif',
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: isDark
@@ -641,7 +641,7 @@ class _PermissionCheckScreenState extends State<PermissionCheckScreen>
         Text(
           tips,
           style: TextStyle(
-            fontFamily: 'Cairo',
+            fontFamily: 'sans-serif',
             fontSize: 12,
             height: 1.5,
             color: isDark

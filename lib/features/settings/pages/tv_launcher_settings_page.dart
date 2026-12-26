@@ -87,7 +87,7 @@ class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
               Icon(Icons.tv_rounded, size: 44, color: theme.colorScheme.primary),
               const SizedBox(height: 14),
               const Text('اجعل سكينة الشاشة الرئيسية',
-                style: TextStyle(fontFamily: 'Cairo', fontSize: 20, fontWeight: FontWeight.bold)),
+                style: TextStyle(fontFamily: 'sans-serif', fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               Text('على أجهزة Android TV وGoogle TV المتوافقة، يمكنك اختيار سكينة كتطبيق الشاشة الرئيسية. سيعرض Android شاشة النظام لتأكيد الاختيار؛ لا يستطيع التطبيق تغييره من تلقاء نفسه.',
                 style: theme.textTheme.bodyMedium?.copyWith(height: 1.7)),
@@ -97,7 +97,7 @@ class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
           Card(child: ListTile(
             leading: Icon(_isDefaultHome ? Icons.check_circle : Icons.home_outlined,
               color: _isDefaultHome ? Colors.green : theme.colorScheme.primary),
-            title: const Text('حالة الشاشة الرئيسية', style: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold)),
+            title: const Text('حالة الشاشة الرئيسية', style: TextStyle(fontFamily: 'sans-serif', fontWeight: FontWeight.bold)),
             subtitle: Text(_checking ? 'جارٍ التحقق…' : !isAndroid
                 ? 'هذه الميزة متاحة على Android فقط.'
                 : _isDefaultHome ? 'سكينة هي الشاشة الرئيسية الافتراضية.'
@@ -112,10 +112,10 @@ class _TvLauncherSettingsPageState extends State<TvLauncherSettingsPage>
           ),
           const SizedBox(height: 16),
           const Text('للعودة إلى وضع الهاتف، اختر تطبيق الشاشة الرئيسية السابق من صفحة إعدادات Android نفسها. قد تختلف أسماء الخيارات وطريقة الوصول إليها بحسب الشركة المصنّعة.',
-            style: TextStyle(fontFamily: 'Cairo', height: 1.7)),
+            style: TextStyle(fontFamily: 'sans-serif', height: 1.7)),
           const SizedBox(height: 12),
           const Text('ملاحظة: دعم اختيار اللانشر يختلف بين أجهزة التلفاز وTV Box وإصدارات Android. اختيار سكينة هنا يجعلها تطبيق Home، لكنه لا يضمن أن كل جهاز سيشغّلها تلقائيًا بعد الإقلاع.',
-            style: TextStyle(fontFamily: 'Cairo', fontSize: 12, height: 1.7)),
+            style: TextStyle(fontFamily: 'sans-serif', fontSize: 12, height: 1.7)),
         ],
       ),
     );

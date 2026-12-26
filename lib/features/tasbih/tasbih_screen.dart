@@ -175,7 +175,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
             const SizedBox(width: 8),
             Flexible(child: Text(
               'ما شاء الله! اكتمل الهدف ($_targetGoal) - دورة رقم $_roundsCompleted',
-              style: const TextStyle(fontFamily: AppConstants.fontCairo),
+              style: const TextStyle(fontFamily: AppConstants.fontUi),
             )),
           ],
         ),
@@ -191,16 +191,16 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
       builder: (ctx) => AlertDialog(
         title: const Text(
           'تصفير المسبحة',
-          style: TextStyle(fontFamily: AppConstants.fontCairo, fontWeight: FontWeight.bold),
+          style: TextStyle(fontFamily: AppConstants.fontUi, fontWeight: FontWeight.bold),
         ),
         content: const Text(
           'هل تريد إعادة تصفير العداد الحالي؟ (لن يتم حذف إجمالي اليوم والأسبوع)',
-          style: TextStyle(fontFamily: AppConstants.fontCairo),
+          style: TextStyle(fontFamily: AppConstants.fontUi),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء', style: TextStyle(fontFamily: AppConstants.fontCairo)),
+            child: const Text('إلغاء', style: TextStyle(fontFamily: AppConstants.fontUi)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -211,7 +211,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
               _saveStats();
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('تصفير', style: TextStyle(fontFamily: AppConstants.fontCairo, color: Colors.white)),
+            child: const Text('تصفير', style: TextStyle(fontFamily: AppConstants.fontUi, color: Colors.white)),
           ),
         ],
       ),
@@ -225,7 +225,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
       builder: (ctx) => AlertDialog(
         title: const Text(
           'تحديد عدد التسبيحات',
-          style: TextStyle(fontFamily: AppConstants.fontCairo, fontWeight: FontWeight.bold),
+          style: TextStyle(fontFamily: AppConstants.fontUi, fontWeight: FontWeight.bold),
         ),
         content: TextField(
           controller: textController,
@@ -238,7 +238,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء', style: TextStyle(fontFamily: AppConstants.fontCairo)),
+            child: const Text('إلغاء', style: TextStyle(fontFamily: AppConstants.fontUi)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -252,7 +252,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
               }
               Navigator.pop(ctx);
             },
-            child: const Text('حفظ', style: TextStyle(fontFamily: AppConstants.fontCairo)),
+            child: const Text('حفظ', style: TextStyle(fontFamily: AppConstants.fontUi)),
           ),
         ],
       ),
@@ -273,7 +273,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
         title: const Text(
           'السبحة الإلكترونية',
           style: TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -351,7 +351,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
             child: Text(
               currentPhrase.virtue,
               style: TextStyle(
-                fontFamily: AppConstants.fontCairo,
+                fontFamily: AppConstants.fontUi,
                 fontSize: 12,
                 color: (isDark ? AppColors.nightSecondary : AppColors.daySecondary),
                 fontWeight: FontWeight.w600,
@@ -379,7 +379,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
                   label: Text(
                     _isCustomGoal() ? '$_targetGoal' : 'مخصص',
                     style: const TextStyle(
-                      fontFamily: AppConstants.fontCairo,
+                      fontFamily: AppConstants.fontUi,
                       fontSize: 12,
                     ),
                   ),
@@ -414,7 +414,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
                           Text(
                             '$_counter',
                             style: TextStyle(
-                              fontFamily: AppConstants.fontCairo,
+                              fontFamily: AppConstants.fontUi,
                               fontSize: 68,
                               fontWeight: FontWeight.w800,
                               height: 1.1,
@@ -431,7 +431,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
                             child: Text(
                               'الهدف: $_targetGoal',
                               style: TextStyle(
-                                fontFamily: AppConstants.fontCairo,
+                                fontFamily: AppConstants.fontUi,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
@@ -442,7 +442,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
                           Text(
                             'اضغط في أي مكان للتسبيح',
                             style: TextStyle(
-                              fontFamily: AppConstants.fontCairo,
+                              fontFamily: AppConstants.fontUi,
                               fontSize: 11,
                               color: theme.textTheme.bodySmall?.color?.withOpacity(0.5),
                             ),
@@ -501,7 +501,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
       label: Text(
         '$goal',
         style: TextStyle(
-          fontFamily: AppConstants.fontCairo,
+          fontFamily: AppConstants.fontUi,
           fontSize: 13,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           color: isSelected ? Colors.white : theme.textTheme.bodyMedium?.color,
@@ -535,7 +535,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
             Text(
               label,
               style: TextStyle(
-                fontFamily: AppConstants.fontCairo,
+                fontFamily: AppConstants.fontUi,
                 fontSize: 11,
                 color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
               ),
@@ -546,7 +546,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> with SingleTickerPr
         Text(
           value,
           style: const TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),

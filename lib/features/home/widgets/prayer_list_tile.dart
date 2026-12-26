@@ -120,7 +120,7 @@ class PrayerListTile extends ConsumerWidget {
                       Text(
                         arabicName,
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           fontWeight: isNext ? FontWeight.bold : FontWeight.w600,
                           color: isDark
                               ? AppColors.nightTextPrimary
@@ -141,7 +141,7 @@ class PrayerListTile extends ConsumerWidget {
                           child: Text(
                             'القادمة',
                             style: theme.textTheme.labelSmall?.copyWith(
-                              fontFamily: 'Cairo',
+                              fontFamily: 'sans-serif',
                               fontWeight: FontWeight.bold,
                               fontSize: 10,
                               color: isDark
@@ -160,7 +160,7 @@ class PrayerListTile extends ConsumerWidget {
                   formattedTime,
                   textDirection: TextDirection.ltr,
                   style: theme.textTheme.bodyLarge?.copyWith(
-                    fontFamily: 'Cairo',
+                    fontFamily: 'sans-serif',
                     fontWeight: FontWeight.w600,
                     color: isDark
                         ? AppColors.nightTextPrimary

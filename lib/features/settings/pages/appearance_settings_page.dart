@@ -41,11 +41,11 @@ class AppearanceSettingsPage extends ConsumerWidget {
               // Theme Mode
               ListTile(
                 title: const Text('السمة / المظهر',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   themeName(settings.themeMode),
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       color: primary,
                       fontWeight: FontWeight.w600),
@@ -62,7 +62,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                       child: Text(
                         themeName(m),
                         style: const TextStyle(
-                            fontFamily: 'Cairo', fontSize: 13),
+                            fontFamily: 'sans-serif', fontSize: 13),
                       ),
                     );
                   }).toList(),
@@ -74,21 +74,21 @@ class AppearanceSettingsPage extends ConsumerWidget {
               settingsDivider(isDark),
 
               ListTile(
-                title: const Text('نظام عرض الوقت', style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                title: const Text('نظام عرض الوقت', style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text('ينطبق على التطبيق والشاشة الدائمة والودجات والإشعار',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 12)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 12)),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(children: [
                   Expanded(child: ChoiceChip(
-                    label: const Center(child: Text('12 ساعة · ص / م', style: TextStyle(fontFamily: 'Cairo', fontSize: 12))),
+                    label: const Center(child: Text('12 ساعة · ص / م', style: TextStyle(fontFamily: 'sans-serif', fontSize: 12))),
                     selected: !settings.use24HourTime,
                     onSelected: (_) => notifier.update((s) => s.copyWith(use24HourTime: false)),
                   )),
                   const SizedBox(width: 8),
                   Expanded(child: ChoiceChip(
-                    label: const Center(child: Text('24 ساعة', style: TextStyle(fontFamily: 'Cairo', fontSize: 12))),
+                    label: const Center(child: Text('24 ساعة', style: TextStyle(fontFamily: 'sans-serif', fontSize: 12))),
                     selected: settings.use24HourTime,
                     onSelected: (_) => notifier.update((s) => s.copyWith(use24HourTime: true)),
                   )),
@@ -104,7 +104,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('اللون المميز (Accent Color)',
-                        style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                        style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 10,
@@ -150,10 +150,10 @@ class AppearanceSettingsPage extends ConsumerWidget {
                       children: [
                         const Text('حجم خط واجهة التطبيق',
                             style: TextStyle(
-                                fontFamily: 'Cairo', fontSize: 15)),
+                                fontFamily: 'sans-serif', fontSize: 15)),
                         Text('${(settings.fontSize * 100).toInt()}%',
                             style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: primary)),
@@ -179,13 +179,13 @@ class AppearanceSettingsPage extends ConsumerWidget {
               // Numeral Type (Arabic vs Western)
               ListTile(
                 title: const Text('نوع الأرقام',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   settings.numeralType == NumeralType.arabic
                       ? 'أرقام مشرقية عربية (١ ٢ ٣ ٤ ٥)'
                       : 'أرقام مغربية لاتينية (1 2 3 4 5)',
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 12,
                       color: isDark
                           ? AppColors.nightTextSecondary
@@ -201,11 +201,11 @@ class AppearanceSettingsPage extends ConsumerWidget {
                     DropdownMenuItem(
                         value: NumeralType.arabic,
                         child: Text('عربية (١٢٣)',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                     DropdownMenuItem(
                         value: NumeralType.western,
                         child: Text('لاتينية (123)',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                   ],
                   onChanged: (val) {
                     if (val != null) {
@@ -220,7 +220,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
               // Language
               ListTile(
                 title: const Text('لغة التطبيق',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   settings.languageCode == 'ar'
                       ? 'العربية'
@@ -228,7 +228,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
                           ? 'English'
                           : 'Türkçe'),
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       color: primary,
                       fontWeight: FontWeight.w600),
@@ -243,15 +243,15 @@ class AppearanceSettingsPage extends ConsumerWidget {
                     DropdownMenuItem(
                         value: 'ar',
                         child: Text('العربية',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                     DropdownMenuItem(
                         value: 'en',
                         child: Text('English',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                     DropdownMenuItem(
                         value: 'tr',
                         child: Text('Türkçe',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                   ],
                   onChanged: (val) {
                     if (val != null) notifier.setLanguage(val);
@@ -263,10 +263,10 @@ class AppearanceSettingsPage extends ConsumerWidget {
               // Background Decoration Toggle
               SwitchListTile(
                 title: const Text('الزخارف الإسلامية في الخلفية',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'نقوش هندسية إسلامية هادئة في خلفيات الشاشات',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.showBackgroundDecoration,
                 activeColor: primary,
@@ -278,10 +278,10 @@ class AppearanceSettingsPage extends ConsumerWidget {
               // Tap sound
               SwitchListTile(
                 title: const Text('صوت النقر',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'صوت خفيف عند الضغط على الأزرار',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.tapSound,
                 activeColor: primary,
@@ -290,7 +290,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
               ),
               if (settings.tapSound)
                 ListTile(
-                  title: const Text('مستوى صوت النقر', style: TextStyle(fontFamily: 'Cairo', fontSize: 14)),
+                  title: const Text('مستوى صوت النقر', style: TextStyle(fontFamily: 'sans-serif', fontSize: 14)),
                   subtitle: Slider(
                     value: settings.tapVolume,
                     min: 0,
@@ -305,10 +305,10 @@ class AppearanceSettingsPage extends ConsumerWidget {
               // Tap haptic
               SwitchListTile(
                 title: const Text('الاهتزاز عند النقر',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'اهتزاز خفيف عند الضغط على الأزرار',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.tapHaptic,
                 activeColor: primary,
@@ -317,7 +317,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
               ),
               if (settings.tapHaptic)
                 ListTile(
-                  title: const Text('قوة الاهتزاز', style: TextStyle(fontFamily: 'Cairo', fontSize: 14)),
+                  title: const Text('قوة الاهتزاز', style: TextStyle(fontFamily: 'sans-serif', fontSize: 14)),
                   subtitle: Slider(
                     value: settings.tapHapticIntensity,
                     min: 0,
@@ -331,12 +331,12 @@ class AppearanceSettingsPage extends ConsumerWidget {
 
               ListTile(
                 title: const Text('خلفية ودجات الشاشة الرئيسية',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('الشفافية: ${(settings.widgetOpacity * 100).round()}%',
-                        style: const TextStyle(fontFamily: 'Cairo', fontSize: 12)),
+                        style: const TextStyle(fontFamily: 'sans-serif', fontSize: 12)),
                     Slider(
                       value: settings.widgetOpacity,
                       min: 0,

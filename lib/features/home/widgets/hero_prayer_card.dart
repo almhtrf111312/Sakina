@@ -96,7 +96,7 @@ class HeroPrayerCard extends ConsumerWidget {
                     'الصلاة القادمة: صلاة ${data.prayerArabicName}',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       color: isDark
                           ? AppColors.nightTextPrimary
                           : AppColors.dayTextPrimary,
@@ -113,7 +113,7 @@ class HeroPrayerCard extends ConsumerWidget {
                   color: isDark
                       ? AppColors.nightTextSecondary
                       : AppColors.dayTextSecondary,
-                  fontFamily: 'Cairo',
+                  fontFamily: 'sans-serif',
                 ),
               ),
               const SizedBox(height: 4),
@@ -196,7 +196,7 @@ class _LiveClockState extends ConsumerState<_LiveClock> {
                   is24Hour: settings.use24HourTime, languageCode: settings.languageCode),
               textDirection: TextDirection.ltr,
               style: TextStyle(
-                fontFamily: 'Cairo',
+                fontFamily: 'sans-serif',
                 fontSize: settings.use24HourTime ? 52 : 40,
                 height: 1.1,
                 fontWeight: FontWeight.w300,
@@ -208,7 +208,7 @@ class _LiveClockState extends ConsumerState<_LiveClock> {
             Text(
               two(_now.second),
               style: TextStyle(
-                fontFamily: 'Cairo',
+                fontFamily: 'sans-serif',
                 fontSize: 20,
                 color: primary.withOpacity(0.55),
               ),

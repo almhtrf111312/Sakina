@@ -89,7 +89,7 @@ class DailyDhikrCard extends ConsumerWidget {
                 child: Text(
                   '${dhikr.count} مرة',
                   style: theme.textTheme.labelSmall?.copyWith(
-                    fontFamily: 'Cairo',
+                    fontFamily: 'sans-serif',
                     fontWeight: FontWeight.bold,
                     color: isDark
                         ? AppColors.nightPrimary
@@ -145,7 +145,7 @@ class DailyDhikrCard extends ConsumerWidget {
                     Text(
                       dhikr.virtue,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         height: 1.4,
                         color: isDark
                             ? AppColors.nightTextSecondary
@@ -156,7 +156,7 @@ class DailyDhikrCard extends ConsumerWidget {
                     Text(
                       dhikr.source,
                       style: theme.textTheme.labelSmall?.copyWith(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         color: isDark
@@ -179,7 +179,7 @@ class DailyDhikrCard extends ConsumerWidget {
                 icon: const Icon(Icons.copy_rounded, size: 16),
                 label: const Text(
                   'نسخ الذكر',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 13),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 13),
                 ),
                 style: TextButton.styleFrom(
                   foregroundColor: isDark
@@ -195,7 +195,7 @@ class DailyDhikrCard extends ConsumerWidget {
                     const SnackBar(
                       content: Text(
                         'تم نسخ الذكر إلى الحافظة',
-                        style: TextStyle(fontFamily: 'Cairo'),
+                        style: TextStyle(fontFamily: 'sans-serif'),
                       ),
                       duration: Duration(seconds: 2),
                       behavior: SnackBarBehavior.floating,

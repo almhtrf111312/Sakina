@@ -1,7 +1,7 @@
 name: sakina
 description: Al Muadhan - المؤذان | Prayer Times, Quran, Azkar & Qibla
 publish_to: 'none'
-version: 1.2.33+36
+version: 1.2.34+37
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -46,30 +46,6 @@ flutter:
     - assets/icon/
 
   fonts:
-    - family: Cairo
-      fonts:
-        - asset: assets/fonts/Cairo-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Cairo-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Cairo-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Cairo-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/Cairo-ExtraBold.ttf
-          weight: 800
-
-    - family: NotoSansArabic
-      fonts:
-        - asset: assets/fonts/NotoSansArabic.ttf
-          weight: 400
-        - asset: assets/fonts/NotoSansArabic.ttf
-          weight: 500
-        - asset: assets/fonts/NotoSansArabic.ttf
-          weight: 600
-        - asset: assets/fonts/NotoSansArabic.ttf
-          weight: 700
-
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf

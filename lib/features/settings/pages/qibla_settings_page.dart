@@ -26,13 +26,13 @@ class QiblaSettingsPage extends ConsumerWidget {
               // Distance unit
               ListTile(
                 title: const Text('وحدة قياس المسافة إلى مكة',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   settings.distanceInKm
                       ? 'كيلومتر (كم)'
                       : 'ميل (Mile)',
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       color: isDark
                           ? AppColors.nightTextSecondary
@@ -48,11 +48,11 @@ class QiblaSettingsPage extends ConsumerWidget {
                     DropdownMenuItem(
                         value: true,
                         child: Text('كيلومتر (كم)',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                     DropdownMenuItem(
                         value: false,
                         child: Text('ميل (mi)',
-                            style: TextStyle(fontFamily: 'Cairo'))),
+                            style: TextStyle(fontFamily: 'sans-serif'))),
                   ],
                   onChanged: (val) {
                     if (val != null) {
@@ -67,10 +67,10 @@ class QiblaSettingsPage extends ConsumerWidget {
               // Vibration on align
               SwitchListTile(
                 title: const Text('الاهتزاز عند محاذاة الكعبة المشرفة',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'إشعار بالاهتزاز اللمسي الدقيق عند الوصول لاتجاه القبلة الصحيح',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.qiblaAlignVibration,
                 activeColor: primary,

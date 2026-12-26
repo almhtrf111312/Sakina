@@ -236,7 +236,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                           Text(
                             widget.full ? 'الأذان الكامل' : widget.fajr ? 'المقطع القصير للفجر' : 'مقاطع التكبير',
                             style: TextStyle(
-                              fontFamily: 'Cairo',
+                              fontFamily: 'sans-serif',
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: isDark
@@ -248,7 +248,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                           Text(
                             'استمع للمؤذن واختر الصوت المفضل لديك',
                             style: TextStyle(
-                              fontFamily: 'Cairo',
+                              fontFamily: 'sans-serif',
                               fontSize: 12,
                               color: isDark
                                   ? AppColors.nightTextSecondary
@@ -291,7 +291,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                       Text(
                         'مستوى الصوت:',
                         style: TextStyle(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           fontSize: 12,
                           color: isDark
                               ? AppColors.nightTextSecondary
@@ -323,7 +323,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                       Text(
                         '${(_previewVolume * 100).toInt()}%',
                         style: TextStyle(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: isDark
@@ -413,7 +413,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                                             child: Text(
                                               item.nameAr,
                                               style: TextStyle(
-                                                fontFamily: 'Cairo',
+                                                fontFamily: 'sans-serif',
                                                 fontSize: 15,
                                                 fontWeight: isSelected
                                                     ? FontWeight.bold
@@ -441,7 +441,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                                             child: Text(
                                               item.durationText,
                                               style: TextStyle(
-                                                fontFamily: 'Cairo',
+                                                fontFamily: 'sans-serif',
                                                 fontSize: 11,
                                                 color: isDark
                                                     ? AppColors
@@ -457,7 +457,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                                       Text(
                                         item.muadhinAr,
                                         style: TextStyle(
-                                          fontFamily: 'Cairo',
+                                          fontFamily: 'sans-serif',
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500,
                                           color: isDark
@@ -469,7 +469,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                                       Text(
                                         item.descriptionAr,
                                         style: TextStyle(
-                                          fontFamily: 'Cairo',
+                                          fontFamily: 'sans-serif',
                                           fontSize: 11,
                                           height: 1.3,
                                           color: isDark
@@ -523,7 +523,7 @@ class _SoundSelectorSheetState extends State<SoundSelectorSheet> {
                       child: const Text(
                         'اعتماد الصوت المختار',
                         style: TextStyle(
-                          fontFamily: 'Cairo',
+                          fontFamily: 'sans-serif',
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),

@@ -225,7 +225,7 @@ class SettingsPageScaffold extends StatelessWidget {
           title: Text(
             title,
             style: TextStyle(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: isDark

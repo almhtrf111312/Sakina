@@ -34,10 +34,10 @@ class AzkarSettingsPage extends ConsumerWidget {
                       children: [
                         const Text('حجم خط نصوص الأذكار',
                             style: TextStyle(
-                                fontFamily: 'Cairo', fontSize: 15)),
+                                fontFamily: 'sans-serif', fontSize: 15)),
                         Text('${(settings.azkarFontSize * 100).toInt()}%',
                             style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: primary)),
@@ -63,10 +63,10 @@ class AzkarSettingsPage extends ConsumerWidget {
               // Tashkeel
               SwitchListTile(
                 title: const Text('إظهار التشكيل والحركات',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'عرض الحركات الإعرابية الكاملة على نصوص الأذكار',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.showTashkeel,
                 activeColor: primary,
@@ -78,10 +78,10 @@ class AzkarSettingsPage extends ConsumerWidget {
               // Show virtue and source
               SwitchListTile(
                 title: const Text('إظهار فضل الذكر وتخريجه',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'بيان فضل الحديث ومصدره من كتب السنة المعتمدة',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.showVirtueAndSource,
                 activeColor: primary,
@@ -93,10 +93,10 @@ class AzkarSettingsPage extends ConsumerWidget {
               // Azkar Vibration
               SwitchListTile(
                 title: const Text('الاهتزاز عند الضغط على العداد',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'نبضة اهتزاز خفيفة عند كل تسبيحة واهتزاز أطول عند اكتمال العدد',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.azkarVibration,
                 activeColor: primary,
@@ -108,10 +108,10 @@ class AzkarSettingsPage extends ConsumerWidget {
               // Auto advance
               SwitchListTile(
                 title: const Text('الانتقال التلقائي للذكر التالي',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'التمرير التلقائي إلى الذكر التالي فور اكتمال التكرارات المطلوبة',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.autoAdvanceAzkar,
                 activeColor: primary,
@@ -123,10 +123,10 @@ class AzkarSettingsPage extends ConsumerWidget {
               // Keep screen on
               SwitchListTile(
                 title: const Text('إبقاء الشاشة مضاءة أثناء القراءة',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'منع قفل الهاتف تلقائياً أثناء تصفح الأذكار والأوراد',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 value: settings.keepScreenOnAzkar,
                 activeColor: primary,

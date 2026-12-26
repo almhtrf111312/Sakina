@@ -32,7 +32,7 @@ class LocationSettingsPage extends ConsumerWidget {
               title: Text(
                 'تعديل دقائق الصلوات (-30 إلى +30)',
                 style: TextStyle(
-                  fontFamily: 'Cairo',
+                  fontFamily: 'sans-serif',
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: isDark
@@ -56,7 +56,7 @@ class LocationSettingsPage extends ConsumerWidget {
                         Text(
                           prayerArabic(pKey),
                           style: TextStyle(
-                            fontFamily: 'Cairo',
+                            fontFamily: 'sans-serif',
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: isDark
@@ -87,7 +87,7 @@ class LocationSettingsPage extends ConsumerWidget {
                                     : (current < 0 ? '$current د' : '0 د'),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  fontFamily: 'Cairo',
+                                  fontFamily: 'sans-serif',
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
                                   color: current != 0
@@ -122,7 +122,7 @@ class LocationSettingsPage extends ConsumerWidget {
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   child: const Text('إلغاء',
-                      style: TextStyle(fontFamily: 'Cairo')),
+                      style: TextStyle(fontFamily: 'sans-serif')),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -141,7 +141,7 @@ class LocationSettingsPage extends ConsumerWidget {
                   },
                   child: const Text('حفظ',
                       style: TextStyle(
-                          fontFamily: 'Cairo', fontWeight: FontWeight.bold)),
+                          fontFamily: 'sans-serif', fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
@@ -169,11 +169,11 @@ class LocationSettingsPage extends ConsumerWidget {
               // Calculation Method
               ListTile(
                 title: const Text('طريقة الحساب الفلكي',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   methodName(settings.calculationMethod),
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       color: primary,
                       fontWeight: FontWeight.w600),
@@ -194,11 +194,11 @@ class LocationSettingsPage extends ConsumerWidget {
               // Madhab
               ListTile(
                 title: const Text('المذهب الفقهي لحساب صلاة العصر',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   madhabName(settings.madhab),
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 13,
                       color: isDark
                           ? AppColors.nightTextSecondary
@@ -216,7 +216,7 @@ class LocationSettingsPage extends ConsumerWidget {
                       child: Text(
                         m == Madhab.shafi ? 'شافعي / مالكي' : 'حنفي',
                         style: const TextStyle(
-                            fontFamily: 'Cairo', fontSize: 14),
+                            fontFamily: 'sans-serif', fontSize: 14),
                       ),
                     );
                   }).toList(),
@@ -230,11 +230,11 @@ class LocationSettingsPage extends ConsumerWidget {
               // High Latitude Rule
               ListTile(
                 title: const Text('قاعدة خطوط العرض العليا',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   highLatName(settings.highLatitudeRule),
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 12,
                       color: isDark
                           ? AppColors.nightTextSecondary
@@ -256,7 +256,7 @@ class LocationSettingsPage extends ConsumerWidget {
                                 ? 'سُبع الليل'
                                 : 'بالزاوية'),
                         style: const TextStyle(
-                            fontFamily: 'Cairo', fontSize: 13),
+                            fontFamily: 'sans-serif', fontSize: 13),
                       ),
                     );
                   }).toList(),
@@ -270,10 +270,10 @@ class LocationSettingsPage extends ConsumerWidget {
               // Per-prayer minute adjustments
               ListTile(
                 title: const Text('تعديل دقائق الصلوات',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: const Text(
                   'إضافة أو خصم دقائق لمطابقة أذان المسجد المجاور',
-                  style: TextStyle(fontFamily: 'Cairo', fontSize: 12),
+                  style: TextStyle(fontFamily: 'sans-serif', fontSize: 12),
                 ),
                 trailing: const Icon(Icons.tune, size: 20),
                 onTap: () =>
@@ -284,11 +284,11 @@ class LocationSettingsPage extends ConsumerWidget {
               // Hijri date adjustment (-2 to +2)
               ListTile(
                 title: const Text('تعديل التقويم الهجري',
-                    style: TextStyle(fontFamily: 'Cairo', fontSize: 15)),
+                    style: TextStyle(fontFamily: 'sans-serif', fontSize: 15)),
                 subtitle: Text(
                   'الإزاحة الحالية: ${settings.hijriOffset > 0 ? '+${settings.hijriOffset}' : settings.hijriOffset} يوم',
                   style: TextStyle(
-                      fontFamily: 'Cairo',
+                      fontFamily: 'sans-serif',
                       fontSize: 12,
                       color: isDark
                           ? AppColors.nightTextSecondary
@@ -307,7 +307,7 @@ class LocationSettingsPage extends ConsumerWidget {
                     Text(
                       '${settings.hijriOffset}',
                       style: TextStyle(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                         color: primary,

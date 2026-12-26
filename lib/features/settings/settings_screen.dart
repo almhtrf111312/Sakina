@@ -53,7 +53,7 @@ class SettingsScreen extends ConsumerWidget {
         title: Text(
           title,
           style: const TextStyle(
-            fontFamily: 'Cairo',
+            fontFamily: 'sans-serif',
             fontSize: 15,
             fontWeight: FontWeight.bold,
           ),
@@ -63,7 +63,7 @@ class SettingsScreen extends ConsumerWidget {
           child: Text(
             subtitle,
             style: TextStyle(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               fontSize: 12,
               color: subtitleColor ??
                   (isDark
@@ -100,7 +100,7 @@ class SettingsScreen extends ConsumerWidget {
           title: Text(
             'الإعدادات',
             style: TextStyle(
-              fontFamily: 'Cairo',
+              fontFamily: 'sans-serif',
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: isDark
@@ -247,7 +247,7 @@ class SettingsScreen extends ConsumerWidget {
                             Text(
                               'المؤذان | Al Muadhan',
                               style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 17,
                                 fontWeight: FontWeight.bold,
                                 color: isDark
@@ -264,7 +264,7 @@ class SettingsScreen extends ConsumerWidget {
                                 error: (_, __) => 'رقم الإصدار غير متاح',
                               ),
                               style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 12,
                                 color: isDark
                                     ? AppColors.nightTextSecondary
@@ -279,7 +279,7 @@ class SettingsScreen extends ConsumerWidget {
                     Text(
                       'تطبيق إسلامي مفتوح ومستقل، بدون إعلانات وبدون تتبع، صُمم بعناية ليعين المسلم على ذكر الله وإقامة الصلاة في أوقاتها بسكينة وطمأنينة.',
                       style: TextStyle(
-                        fontFamily: 'Cairo',
+                        fontFamily: 'sans-serif',
                         fontSize: 13,
                         height: 1.5,
                         color: isDark
@@ -318,12 +318,12 @@ class SettingsScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Text('المزيد من تطبيقات المطوّر',
-                        style: TextStyle(fontFamily: 'Cairo', fontSize: 16,
+                        style: TextStyle(fontFamily: 'sans-serif', fontSize: 16,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     const Text(
                       'اكتشف تطبيقاتنا وتابع أحدث الإصدارات والتحديثات عبر قناتنا على تيليغرام.',
-                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13, height: 1.6)),
+                      style: TextStyle(fontFamily: 'sans-serif', fontSize: 13, height: 1.6)),
                     const SizedBox(height: 12),
                     FilledButton.icon(
                       icon: const Icon(Icons.telegram),

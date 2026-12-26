@@ -25,7 +25,7 @@ class AzkarScreen extends ConsumerWidget {
         title: const Text(
           'أذكار المسلم',
           style: TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontWeight: FontWeight.bold,
             fontSize: 22,
           ),
@@ -115,7 +115,7 @@ class AzkarScreen extends ConsumerWidget {
                           Text(
                             'حصن نفسك يومياً بأذكار الكتاب والسنة النبوية',
                             style: TextStyle(
-                              fontFamily: AppConstants.fontCairo,
+                              fontFamily: AppConstants.fontUi,
                               fontSize: 13,
                               color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
                             ),
@@ -135,7 +135,7 @@ class AzkarScreen extends ConsumerWidget {
               child: Text(
                 'أبواب الأذكار',
                 style: TextStyle(
-                  fontFamily: AppConstants.fontCairo,
+                  fontFamily: AppConstants.fontUi,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
@@ -284,7 +284,7 @@ class AzkarScreen extends ConsumerWidget {
                       child: Text(
                         progress >= 1.0 ? 'مكتمل' : '$percentInt%',
                         style: TextStyle(
-                          fontFamily: AppConstants.fontCairo,
+                          fontFamily: AppConstants.fontUi,
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           color: progress >= 1.0 ? Colors.green : gradient.first,
@@ -300,7 +300,7 @@ class AzkarScreen extends ConsumerWidget {
                   Text(
                     category.titleAr,
                     style: const TextStyle(
-                      fontFamily: AppConstants.fontCairo,
+                      fontFamily: AppConstants.fontUi,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -311,7 +311,7 @@ class AzkarScreen extends ConsumerWidget {
                   Text(
                     description,
                     style: TextStyle(
-                      fontFamily: AppConstants.fontCairo,
+                      fontFamily: AppConstants.fontUi,
                       fontSize: 11,
                       color: theme.textTheme.bodySmall?.color?.withOpacity(0.65),
                       height: 1.3,
@@ -403,7 +403,7 @@ class AzkarScreen extends ConsumerWidget {
                   const Text(
                     'أذكاري المفضلة',
                     style: TextStyle(
-                      fontFamily: AppConstants.fontCairo,
+                      fontFamily: AppConstants.fontUi,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -412,7 +412,7 @@ class AzkarScreen extends ConsumerWidget {
                   Text(
                     'الأذكار المحفوظة للرجوع السريع إليها',
                     style: TextStyle(
-                      fontFamily: AppConstants.fontCairo,
+                      fontFamily: AppConstants.fontUi,
                       fontSize: 11,
                       color: theme.textTheme.bodySmall?.color?.withOpacity(0.65),
                       height: 1.3,

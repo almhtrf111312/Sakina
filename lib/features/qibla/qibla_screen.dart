@@ -300,7 +300,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
         title: const Text(
           'اتجاه القبلة الشريفة',
           style: TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -337,7 +337,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                         Text(
                           _cityName,
                           style: const TextStyle(
-                            fontFamily: AppConstants.fontCairo,
+                            fontFamily: AppConstants.fontUi,
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
@@ -355,7 +355,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                         Text(
                           '${_distanceToMeccaKm.toStringAsFixed(0)} كم لمكة',
                           style: TextStyle(
-                            fontFamily: AppConstants.fontCairo,
+                            fontFamily: AppConstants.fontUi,
                             fontSize: 12,
                             color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
                             fontWeight: FontWeight.w500,
@@ -432,7 +432,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                               ? 'أدر هاتفك يميناً بمقدار ${relativeDeg.abs().toStringAsFixed(0)}°'
                               : 'أدر هاتفك يساراً بمقدار ${relativeDeg.abs().toStringAsFixed(0)}°',
                       style: TextStyle(
-                        fontFamily: AppConstants.fontCairo,
+                        fontFamily: AppConstants.fontUi,
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: _isAligned
@@ -494,7 +494,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
             child: Text(
               text,
               style: TextStyle(
-                fontFamily: AppConstants.fontCairo,
+                fontFamily: AppConstants.fontUi,
                 fontSize: 11,
                 color: color,
                 fontWeight: FontWeight.w600,
@@ -529,7 +529,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                 Text(
                   'دقة البوصلة منخفضة',
                   style: TextStyle(
-                    fontFamily: AppConstants.fontCairo,
+                    fontFamily: AppConstants.fontUi,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: AppColors.warning,
@@ -539,7 +539,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
                 Text(
                   'حرّك الهاتف على شكل رقم 8 في الهواء لمعايرة الحساس والمغناطيسية',
                   style: TextStyle(
-                    fontFamily: AppConstants.fontCairo,
+                    fontFamily: AppConstants.fontUi,
                     fontSize: 10.5,
                     color: AppColors.warning,
                   ),
@@ -563,7 +563,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
         Text(
           title,
           style: TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontSize: 11,
             color: theme.textTheme.bodySmall?.color?.withOpacity(0.6),
           ),
@@ -572,7 +572,7 @@ class _QiblaScreenState extends ConsumerState<QiblaScreen>
         Text(
           value,
           style: TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontSize: 15,
             fontWeight: FontWeight.bold,
             color: isHighlight ? AppColors.success : theme.textTheme.bodyLarge?.color,

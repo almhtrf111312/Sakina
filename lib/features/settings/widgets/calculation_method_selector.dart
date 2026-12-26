@@ -190,7 +190,7 @@ class CalculationMethodSelector {
                             Text(
                               'طريقة الحساب الفلكي',
                               style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                                 color: isDark
@@ -202,7 +202,7 @@ class CalculationMethodSelector {
                             Text(
                               'اختر الهيئة أو التقويم المتبع في مدينتك',
                               style: TextStyle(
-                                fontFamily: 'Cairo',
+                                fontFamily: 'sans-serif',
                                 fontSize: 13,
                                 color: isDark
                                     ? AppColors.nightTextSecondary
@@ -305,7 +305,7 @@ class CalculationMethodSelector {
                                               child: Text(
                                                 item.titleAr,
                                                 style: TextStyle(
-                                                  fontFamily: 'Cairo',
+                                                  fontFamily: 'sans-serif',
                                                   fontSize: 15,
                                                   fontWeight: isSelected
                                                       ? FontWeight.bold
@@ -334,7 +334,7 @@ class CalculationMethodSelector {
                                               child: Text(
                                                 item.region,
                                                 style: TextStyle(
-                                                  fontFamily: 'Cairo',
+                                                  fontFamily: 'sans-serif',
                                                   fontSize: 11,
                                                   color: isDark
                                                       ? AppColors.nightPrimary
@@ -349,7 +349,7 @@ class CalculationMethodSelector {
                                         Text(
                                           item.subtitleAr,
                                           style: TextStyle(
-                                            fontFamily: 'Cairo',
+                                            fontFamily: 'sans-serif',
                                             fontSize: 12,
                                             fontWeight: FontWeight.w500,
                                             color: isDark
@@ -361,7 +361,7 @@ class CalculationMethodSelector {
                                         Text(
                                           item.detailsAr,
                                           style: TextStyle(
-                                            fontFamily: 'Cairo',
+                                            fontFamily: 'sans-serif',
                                             fontSize: 12,
                                             height: 1.35,
                                             color: isDark

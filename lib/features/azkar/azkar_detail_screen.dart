@@ -88,7 +88,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
       const SnackBar(
         content: Text(
           'تم نسخ الذكر إلى الحافظة',
-          style: TextStyle(fontFamily: AppConstants.fontCairo),
+          style: TextStyle(fontFamily: AppConstants.fontUi),
         ),
         duration: Duration(seconds: 2),
       ),
@@ -120,7 +120,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
               const Text(
                 'حجم الخط العربي',
                 style: TextStyle(
-                  fontFamily: AppConstants.fontCairo,
+                  fontFamily: AppConstants.fontUi,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -150,7 +150,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
               SwitchListTile(
                 title: const Text(
                   'الانتقال التلقائي عند اكتمال العدد',
-                  style: TextStyle(fontFamily: AppConstants.fontCairo, fontSize: 15),
+                  style: TextStyle(fontFamily: AppConstants.fontUi, fontSize: 15),
                 ),
                 value: _autoAdvance,
                 onChanged: (val) {
@@ -161,7 +161,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
               SwitchListTile(
                 title: const Text(
                   'إبقاء الشاشة مضاءة أثناء القراءة',
-                  style: TextStyle(fontFamily: AppConstants.fontCairo, fontSize: 15),
+                  style: TextStyle(fontFamily: AppConstants.fontUi, fontSize: 15),
                 ),
                 value: _keepScreenOn,
                 onChanged: (val) {
@@ -187,7 +187,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
         title: Text(
           '${widget.categoryTitle} (${_currentIndex + 1} / ${_items.length})',
           style: const TextStyle(
-            fontFamily: AppConstants.fontCairo,
+            fontFamily: AppConstants.fontUi,
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -280,7 +280,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
                             child: Text(
                               zikr.virtue!,
                               style: TextStyle(
-                                fontFamily: AppConstants.fontCairo,
+                                fontFamily: AppConstants.fontUi,
                                 fontSize: 13,
                                 height: 1.5,
                                 color: isDark ? AppColors.nightSecondary : AppColors.daySecondary,
@@ -331,7 +331,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
                     Text(
                       'المصدر: ${zikr.source!}',
                       style: TextStyle(
-                        fontFamily: AppConstants.fontCairo,
+                        fontFamily: AppConstants.fontUi,
                         fontSize: 12,
                         color: theme.textTheme.bodySmall?.color?.withOpacity(0.6),
                       ),
@@ -417,7 +417,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
                                     ? 'تم الانتهاء ✓'
                                     : '${zikr.currentCount} من ${zikr.count}',
                                 style: const TextStyle(
-                                  fontFamily: AppConstants.fontCairo,
+                                  fontFamily: AppConstants.fontUi,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
@@ -427,7 +427,7 @@ class _AzkarDetailScreenState extends ConsumerState<AzkarDetailScreen> {
                                 const Text(
                                   'اضغط للتسبيح',
                                   style: TextStyle(
-                                    fontFamily: AppConstants.fontCairo,
+                                    fontFamily: AppConstants.fontUi,
                                     fontSize: 11,
                                     color: Colors.white70,
                                   ),

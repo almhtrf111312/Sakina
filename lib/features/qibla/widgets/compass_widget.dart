@@ -271,7 +271,7 @@ class _CompassDialPainter extends CustomPainter {
         color: color,
         fontSize: 10,
         fontWeight: isBold ? FontWeight.bold : FontWeight.w600,
-        fontFamily: AppConstants.fontCairo,
+        fontFamily: AppConstants.fontUi,
         height: 1.0,
       ),
     );
